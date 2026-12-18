@@ -79,3 +79,32 @@ footer .arr{transform:rotate(-45deg)}
 .slide img{height:auto}.photo img{display:block}
 @media (min-width:761px) and (max-width:1000px){.small,.location{font-size:11px}nav,.social,footer{font-size:14px}.project p,.about p{font-size:17px}.feature{padding-bottom:12px}}
 @media(max-width:370px){.social{flex-wrap:wrap}.slide{top:34%}}
+
+/* Keep both columns in proportion on short, wide screens. */
+@supports (grid-template-rows:subgrid) {
+  @media (min-width:761px) {
+    main { max-width:clamp(960px, 180svh, 1600px) }
+    .hero { min-height:min(100svh, 65cqw) }
+    .portrait { align-self:stretch; aspect-ratio:auto }
+    .portrait > img { object-position:50% top }
+    .feature {
+      display:grid;
+      grid-template-rows:auto auto auto 1fr;
+      padding-bottom:clamp(16px, 3svh, 3.35cqw);
+    }
+    .intro { margin-block:min(2.03cqw, 3svh) min(2.74cqw, 4svh) }
+    /* Share the photo row with the deck so wrapped captions stay clear. */
+    .lead {
+      display:grid;
+      grid-template-rows:minmax(21cqw, 1fr) auto auto;
+    }
+    .lead .project {
+      display:grid;
+      grid-area:1 / 1 / -1 / 2;
+      grid-template-rows:subgrid;
+    }
+    .workshop { aspect-ratio:auto }
+    .workshop img { position:absolute; inset:0 }
+    .slide { grid-area:1 / 1 / 2 / 2; top:auto; bottom:1.6cqw }
+  }
+}
