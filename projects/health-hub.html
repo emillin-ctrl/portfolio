@@ -8,6 +8,19 @@
 <link rel="canonical" href="https://emilylinux.com/projects/health-hub.html">
 <link rel="icon" href="../assets/img/portfolio/reader.svg">
 <link rel="stylesheet" href="../assets/css/research.css?v=hub-photos-2">
+<style>
+  /* Reserve the gallery space before the photos load. */
+  .health-hub .posters img { aspect-ratio:auto 4/3 }
+  .health-hub .posters img[width="1152"] { aspect-ratio:auto 3/4 }
+  .health-hub .ntca-photos img { aspect-ratio:auto 2048/1365 }
+  @media (min-width:721px) {
+    .health-hub .expo-intro { grid-template-columns:33cqw 1fr; gap:8cqw }
+    .health-hub .ntca-photos { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width:720px) {
+    .health-hub .expo-cover { max-width:360px; margin-inline:auto }
+  }
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="health-hub" id="main"><div class="top"><a href="../index.html" class="name">Emily Lin</a><small>RESEARCH    /    04 OF 04</small><a href="../projects.html" class="nav">All projects <i aria-hidden="true" class="arrow"></i></a></div>
@@ -17,7 +30,7 @@
   <div><small>OVERVIEW    /    30 SECONDS</small><p>Sarah and I proposed a place where older adults in rural Michigan could see a clinician by video. Our community partner pointed out that the hub could draw patients away from local providers. That changed our starting question. How could we make care easier to reach while strengthening the services Roscommon County already had?</p></div>
 </section>
 <div class="expo-intro">
-<figure class="expo-cover"><a href="../assets/img/hub/umsi-expo.webp" class="zoom"><img src="../assets/img/hub/umsi-expo.webp" alt="Emily Lin and Sarah Canlas with their Community Health Hub poster at the UMSI Student Exposition" width="2048" height="1536"></a><figcaption>UMSI Student Exposition &nbsp; / &nbsp; April 2025</figcaption></figure>
+<figure class="expo-cover"><a class="zoom" href="../assets/img/hub/ntca-speakers.jpg"><img src="../assets/img/hub/ntca-speakers.jpg" width="800" height="1067" alt="Emily Lin and Sarah Canlas holding their conference speaker badges" fetchpriority="high"></a><figcaption>Sarah and I with our speaker badges</figcaption></figure>
 <div class="lede"><blockquote>“We get our internet by going to our town library’s parking lot.”</blockquote><small>RURAL RESIDENT    /    FROM SARAH’S SI 500 INTERVIEWS</small></div>
 </div>
 <section class="summary">
@@ -98,14 +111,13 @@
   <h2>Sharing the Community Health Hub</h2>
   <p class="big">At the UMSI Student Exposition, we presented the full proposal. At Cornell’s XR Access Symposium, we focused on how the same space could support group activities and social connection.</p>
   <div class="event-pair posters">
-    <figure><a class="zoom" href="../assets/img/hub/hub-poster.jpg"><img src="../assets/img/hub/hub-poster.jpg" width="3000" height="2250" alt="Building a Community Health Hub research poster with the Roscommon floor plan" loading="lazy" decoding="async"></a><figcaption>UMSI Student Exposition · April 2025</figcaption></figure>
+    <figure><a class="zoom" href="../assets/img/hub/hub-poster.jpg"><img src="../assets/img/hub/hub-poster.jpg" width="3000" height="2250" alt="Building a Community Health Hub research poster with the Roscommon floor plan" loading="lazy" decoding="async"></a><figcaption>Community Health Hub research poster</figcaption></figure>
     <figure><a class="zoom" href="../assets/img/hub/xr-access.webp"><img src="../assets/img/hub/xr-access.webp" width="1152" height="1536" alt="The XR Access opening slide about accessibility in virtual, augmented and mixed reality" loading="lazy" decoding="async"></a><figcaption>XR Access Symposium · June 2025</figcaption></figure>
-    <figure><a class="zoom" href="../assets/img/hub/xr-poster.jpg"><img src="../assets/img/hub/xr-poster.jpg" width="3000" height="2250" alt="Research poster on XR-enabled clinics for rural communities" loading="lazy" decoding="async"></a><figcaption>XR-Enabled Clinics · Community Health Hub poster</figcaption></figure>
+    <figure><a href="../assets/img/hub/umsi-expo.webp" class="zoom"><img src="../assets/img/hub/umsi-expo.webp" alt="Emily Lin and Sarah Canlas with their Community Health Hub poster at the UMSI Student Exposition" width="2048" height="1536" loading="lazy" decoding="async"></a><figcaption>UMSI Student Exposition · April 2025</figcaption></figure>
   </div>
   <div id="ntca"><h3>NTCA Fall Conference</h3><p>In September 2025, Sarah and I joined a panel to discuss how a community health hub could expand access to care in rural Michigan.</p></div>
-  <figure><a class="zoom" href="../assets/img/hub/ntca-panel.jpg"><img src="../assets/img/hub/ntca-panel.jpg" width="2048" height="1365" alt="Emily Lin speaking between two fellow panelists at the NTCA Fall Conference" loading="lazy" decoding="async"></a></figure>
-  <div class="event-pair conference">
-    <figure><a class="zoom" href="../assets/img/hub/ntca-speakers.jpg"><img src="../assets/img/hub/ntca-speakers.jpg" width="800" height="1067" alt="Emily Lin and Sarah Canlas holding their conference speaker badges" loading="lazy" decoding="async"></a><figcaption>Sarah and I with our speaker badges</figcaption></figure>
+  <div class="event-pair ntca-photos">
+    <figure><a class="zoom" href="../assets/img/hub/ntca-panel.jpg"><img src="../assets/img/hub/ntca-panel.jpg" width="2048" height="1365" alt="Emily Lin speaking between two fellow panelists at the NTCA Fall Conference" loading="lazy" decoding="async"></a><figcaption>Speaking on the NTCA panel</figcaption></figure>
     <figure><a class="zoom" href="../assets/img/hub/ntca-table.webp"><img src="../assets/img/hub/ntca-table.webp" width="2048" height="1365" alt="Sarah and Emily in conversation with a visitor at their University of Michigan table" loading="lazy" decoding="async"></a><figcaption>At the University of Michigan table</figcaption></figure>
   </div>
 </section>
