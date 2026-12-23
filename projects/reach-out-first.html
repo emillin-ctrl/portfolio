@@ -8,19 +8,315 @@
 <link rel="canonical" href="https://emilylinux.com/projects/reach-out-first.html">
 <link rel="icon" href="../assets/img/portfolio/reader.svg">
 <link rel="stylesheet" href="../assets/css/research.css">
+<style>
+/* Reading layout shared by the summary and the eight parts of this study. */
+.reach-out-first {
+  --inset:4.3cqw;
+  --space:clamp(30px,3.4cqw,52px);
+  --reading:clamp(17px,1.44cqw,21px);
+  --label:clamp(11px,1cqw,15px);
+  --caption:clamp(15px,1.2cqw,18px);
+}
+section { padding-block:0 }
+small { font-size:var(--label); text-transform:uppercase }
+p, .summary p {
+  font:400 var(--reading)/1.59 Georgia,serif;
+  max-width:66ch;
+  letter-spacing:-.008em;
+}
+p + p { margin-top:1em }
+h2, h3 { text-wrap:balance }
+h2 { font-size:clamp(32px,4.1cqw,62px); max-width:29ch; margin:var(--space) 0 }
+h3, .pair h2 {
+  font-size:clamp(24px,2.3cqw,35px);
+  line-height:1.16;
+  margin:0;
+}
+h4 { font:700 clamp(18px,1.6cqw,24px)/1.28 var(--sans); letter-spacing:-.03em; margin:0 }
+.pair { display:grid; grid-template-columns:30% minmax(0,1fr); column-gap:5cqw; align-items:start }
+.pair + .pair, .proposal {
+  border-top:1px solid var(--line);
+  margin-top:var(--space);
+  padding-top:var(--space);
+}
+.overview { padding-block:clamp(24px,2.4cqw,36px) var(--space) }
+.overview header { padding:0; border:0 }
+.overview header small:first-child { font-weight:700 }
+.overview h1 { font-size:clamp(40px,5.4cqw,82px); line-height:1.035; margin-block:.38em .5em }
+.overview p { font-size:clamp(19px,1.75cqw,26px); margin:0; line-height:1.4; letter-spacing:-.018em }
+.credits { font:500 clamp(16px,1.32cqw,20px)/1.52 var(--sans); letter-spacing:-.015em }
+
+.hero figcaption { margin:0 }
+.contents {
+  margin-inline:var(--inset);
+  padding-block:clamp(20px,2cqw,30px);
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em;
+  border-bottom:1px solid var(--b);
+  color:var(--b);
+  font:600 clamp(14px,1.26cqw,19px)/1.3 var(--sans);
+  letter-spacing:-.015em;
+}
+.summary { padding-block:var(--space) 0 }
+.summary .takeaway { font-style:italic; font-size:clamp(22px,2.07cqw,31px); line-height:1.33; letter-spacing:-.025em; color:var(--b) }
+.credits small { margin-bottom:.3em }
+.credits small:not(:first-child) { margin-top:1.5em }
+.sample {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:3cqw;
+  margin:var(--space) 0;
+  border-block:1px solid var(--line);
+  padding-block:calc(.75 * var(--space));
+}
+.sample div { display:flex; flex-direction:column-reverse; justify-content:end }
+.sample dt { font:600 clamp(16px,1.4cqw,21px)/1.4 var(--sans); text-wrap:balance; max-width:26ch }
+.sample dd { margin:0 0 .2em; line-height:1 }
+.workshop { margin-top:var(--space) }
+.workshop figure { background:none; padding:0 }
+.deck img, .workshop img { height:auto; max-height:none }
+.workshop figcaption { font:400 var(--label)/1.5 Menlo,Consolas,monospace; color:var(--b); letter-spacing:.04em }
+.zoom, .deck { overflow:hidden; border-radius:4px }
+.hero .zoom { border-radius:0 }
+@media(prefers-reduced-motion:no-preference) {
+  .workshop img, .deck img { transition:transform .65s ease }
+  .workshop a:hover img, .deck:hover img { transform:scale(1.025) }
+}
+
+/* Preserve the two models from the original presentation. */
+figcaption, caption, .scope p, .sources div, .sources p {
+  font:400 var(--caption)/1.55 var(--sans);
+  letter-spacing:0;
+  color:#3d5374;
+}
+figcaption { margin-top:1em }
+.doors { margin-block:var(--space) 1.7em }
+.doors p, .factors p, .contact-data > div:first-child p {
+  font:400 clamp(16px,1.3cqw,20px)/1.5 var(--sans);
+  letter-spacing:-.01em;
+}
+.doors p { margin-top:.42em }
+.threads figcaption { color:var(--s) }
+.factors h3 { font-size:clamp(19px,1.74cqw,26px) }
+.factors > div { grid-template-columns:32% 1fr; gap:2% }
+.intro { margin:0 0 var(--space) 35cqw }
+table { border-collapse:collapse; table-layout:fixed; width:100%; text-align:left }
+th, td { padding:1.25em 2.65cqw 1.25em 0; vertical-align:top; border-bottom:1px solid var(--line) }
+th:last-child, td:last-child { padding-right:0 }
+th { font:700 clamp(17px,1.5cqw,23px)/1.3 var(--sans); letter-spacing:-.025em }
+thead th { color:var(--b); border-block:1px solid var(--b) }
+thead th:first-child { width:19% }
+td { font:400 clamp(17px,1.36cqw,21px)/1.54 Georgia,serif; text-wrap:pretty }
+td b { display:none }
+caption { caption-side:bottom; text-align:left; padding-top:1em }
+.contact-data { margin-top:calc(1.4 * var(--space)) }
+.contact-data h3 { margin-bottom:.75em }
+.contact-data .count { font-size:clamp(24px,2.1cqw,32px); letter-spacing:-.03em; margin:.8em 0 }
+.count span { font-size:2.4em; letter-spacing:-.06em; display:block; line-height:1 }
+.letters { margin-bottom:1em }
+.proposal h3 { margin-top:.55em }
+.circle { margin:var(--space) auto 0; max-width:360px }
+.test, .scope { margin-top:1.7em; border-left:3px solid var(--s); padding-left:1.25em }
+.test p { margin-top:.4em; font:italic clamp(20px,1.67cqw,25px)/1.44 Georgia,serif; color:var(--b); max-width:54ch }
+.scope p { margin-top:.5em }
+details { margin-top:var(--space); border-block:1px solid var(--line) }
+summary {
+  font:700 clamp(17px,1.45cqw,22px)/1.42 var(--sans);
+  color:var(--b); letter-spacing:-.02em; cursor:pointer; list-style:none;
+  padding:1em 2.4em 1em 0; position:relative;
+}
+summary::-webkit-details-marker { display:none }
+summary::after { content:'+'; font:400 1.5em/1 var(--sans); position:absolute; right:.2em; top:50%; transform:translateY(-50%) }
+details[open] summary::after { content:'−' }
+summary:hover { color:var(--n) }
+summary span { display:block; font-weight:500; color:var(--n) }
+.exercise { margin-top:1.6em; background:#edf6fd; border:0; border-radius:4px; padding-inline:clamp(18px,2cqw,30px) }
+.exercise div { padding-bottom:1.65em; border-top:1px solid var(--line) }
+.exercise p:first-child { margin-top:1.2em; font:italic var(--caption)/1.45 Georgia,serif }
+.exercise h4 { margin:1.25em 0 .4em }
+.outcome .resources { gap:.75em 1.5em; flex-wrap:wrap; margin-top:1em; font-size:clamp(15px,1.2cqw,18px) }
+.resources a { white-space:nowrap }
+.sources dl { margin:1em 0 1.5em }
+.sources dl > div { display:grid; grid-template-columns:30% 1fr; gap:5cqw; padding-block:.8em; border-top:1px solid var(--line) }
+.sources dt { font-weight:700; color:var(--n) }
+.sources dd { margin:0 }
+@media (max-width:900px) {
+  .contents { display:grid; grid-template-columns:1.4fr 1fr 1fr }
+  .doors { gap:1.25cqw }
+  .doors h4 { font-size:17px }
+  .doors p { font-size:15px }
+}
+@media (max-width:720px) {
+  .reach-out-first { --inset:6vw; --reading:18px }
+  header { flex-flow:row wrap; gap:8px }
+  .overview h1 { font-size:clamp(31px,8.8vw,48px); margin-block:.6em; line-height:1.07 }
+
+  .hero small { font-size:clamp(9px,2.5vw,11px) }
+  .contents { grid-template-columns:1.35fr 1fr; gap:0 8px; padding-block:10px; font-size:15px }
+  .contents a { padding:11px 0 }
+  .pair, .sources dl > div { display:block }
+  .pair > :first-child { margin-bottom:18px }
+  .credits { display:flex; flex-wrap:wrap; gap:6px 2em }
+  .credits small, .credits small:not(:first-child) { width:100%; margin:0 }
+  .credits small:not(:first-child) { margin-top:.7em }
+  .sample { display:block }
+  .sample div { display:grid; grid-template-columns:64px 1fr; align-items:center; gap:20px }
+  .sample div + div { margin-top:16px }
+  .sample dd { grid-area:1/1; margin:0; font-size:48px }
+  .doors > div { align-items:center; padding-block:12px }
+  .doors h4 { font-size:20px }
+  .doors p { font-size:16px; margin-top:4px }
+  .doors svg { margin:0; align-self:start }
+  .framework svg { order:-1; max-width:305px }
+  .intro { margin-left:0 }
+  table, tbody, caption, tr, th, td { display:block }
+  caption { padding:0 0 1em }
+  thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  th, td { border:none; padding:0 }
+  tbody tr { border-block-start:1px solid var(--line); padding-block:24px }
+  tbody tr:last-child { border-bottom:1px solid var(--line) }
+  tbody th { font-size:23px }
+  td { margin-top:1em; font-size:var(--reading) }
+  td b { display:block; margin-bottom:.3em; font:600 16px/1.4 var(--sans); color:var(--b) }
+  .contact-data > div:first-child { margin-bottom:var(--space) }
+  .letters { max-width:310px }
+  .outcome { display:flex; flex-direction:column-reverse; gap:var(--space) }
+  .outcome > :first-child { width:100%; margin:0 }
+  .outcome .resources { justify-content:space-between }
+}
+
+/* The opening and the summary share a narrow rail for project context. */
+.overview .pair { grid-template-columns:38% minmax(0,1fr); column-gap:4cqw }
+.abstract { grid-column:2; grid-row:1 }
+.project-info { grid-column:1; grid-row:1; margin:0; font:500 clamp(15px,1.19cqw,18px)/1.45 var(--sans) }
+.project-info div { display:grid; grid-template-columns:26% minmax(0,1fr); gap:4% }
+.project-info div + div { margin-top:.55em }
+.project-info dt { font-weight:700 }
+.project-info dd { margin:0 }
+.topics { margin-top:1.2em; font:600 clamp(15px,1.18cqw,18px)/1.55 var(--sans); text-wrap:balance }
+.abstract .resources { margin-top:1.2em; font-size:clamp(15px,1.22cqw,18px); gap:1em 2em; flex-wrap:wrap; color:var(--b) }
+.summary h2 { margin-bottom:.75em }
+.summary .contribution p { font:400 clamp(16px,1.25cqw,19px)/1.6 var(--sans); color:#3d5374; max-width:34ch }
+.summary strong, .intro strong { font:700 .95em/1.3 var(--sans); letter-spacing:-.02em }
+.insight { font:italic clamp(22px,2.07cqw,31px)/1.35 Georgia,serif; color:var(--b); letter-spacing:-.025em }
+.bridge { margin-block:var(--space) 0 }
+.study-part.threads { margin:var(--space) 0 0; padding:var(--space) var(--inset) }
+.threads .intro strong { color:var(--s) }
+.proposal:first-of-type { border:0; margin:0; padding:0 }
+.study-part { margin-block:clamp(42px,4.6cqw,70px) }
+.study-part h2 { margin-block:clamp(24px,2.6cqw,40px) }
+@media (max-width:1050px) {
+  .contents { display:grid; grid-template-columns:repeat(3,1fr); gap:0 1em; padding-block:10px }
+  .contents a { padding:12px 0 }
+  .project-info div { grid-template-columns:91px 1fr; gap:8px }
+}
+@media (max-width:720px) {
+  .overview .pair { display:block }
+  .abstract .resources { gap:1em 1.5em }
+  .project-info { border-top:1px solid var(--line); padding-top:17px }
+  .project-info div + div { margin-top:.35em }
+  .summary .contribution p { max-width:unset }
+  .summary .contribution { padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:24px }
+  .contents { font-size:clamp(13px,3.6vw,16px); gap:0 8px }
+  .contents a { display:flex; align-items:center; min-height:44px; padding:6px 0 }
+  .threads .framework { gap:10px }
+  .study-part header { gap:6px; align-items:baseline }
+  .study-part header small { white-space:normal }
+}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="reach-out-first" id="main"><div class="top"><a href="../index.html" class="name">Emily Lin</a><small>RESEARCH    /    01 OF 04</small><a href="../projects.html" class="nav">All projects <i aria-hidden="true" class="arrow"></i></a></div>
-<section class="overview cols"><div><h1 class="">Reach Out First</h1><div class="co">Emily Lin   /   Seorin Jang</div><small class="">RESEARCH CO-LEADS    ·    U-M    ·    FALL 2026</small></div><div><small class="">OVERVIEW    /    30 SECONDS</small><p class="">At the University of Michigan, a student grieving a death might first ask for an extension. We interviewed eight students to understand what it took to ask for help, what they felt comfortable sharing and what happened after that first email.</p></div></section>
 
-<figure class="hero"><img src="../assets/img/roof/working-session.jpg" alt="Campus partners working together at the Trotter Multicultural Center."><small class="">CAMPUS PARTNER WORKING SESSION    /    NOV 17, 2026</small></figure>
-<div class="lede"><blockquote class="">“It had always been just me and my dad.”</blockquote><small class="">CLARA    /    STUDENT INTERVIEW    /    PSEUDONYM</small></div>
-<section class="summary"><header><small class="">ONE-MINUTE SUMMARY</small><small class="">PHASE ONE     /     LIFE-CHANGING EDUCATION</small></header><div class="three"><div><h3 class="">The problem</h3><p class="">Campus partners wanted students to be able to tell anyone they trusted about a loss. For Clara, even figuring out whom to tell meant taking on another task while arranging her father’s burial and trying to keep up with school.</p></div><div><h3 class="">What I did</h3><p class="">I co-led the study with Seorin Jang. I designed a 60-minute interview guide and a card sort about campus resources. We compared student accounts with what staff across 13 offices told us, then brought the findings to a working session.</p></div><div><h3 class="">The outcome</h3><p class="">We developed the tangled thread framework to explain why the same support could feel within reach for one student and out of reach for another. We proposed recurring learning circles, information in course materials and an optional check-in after a withdrawal.</p></div></div></section>
-<section class="clara"><header><small class="">FULL CASE STUDY</small><small class="">01   /   A STUDENT’S FIRST WEEKS</small></header><h2 class="">Before the first email</h2><div class="cols"><figure class="hands"><img src="../assets/img/portfolio/Hands.webp" alt="Two hands reach across the page and meet."><em class="">Clara</em><small class="">PSEUDONYM</small></figure><div><p class="">Clara lost her father early in her sophomore year. She had watched his health decline for years. When he died, she had no siblings to share the arrangements with.</p><p class="">Staff described a familiar route into support. The Dean of Students Office could help contact professors, arrange accommodations and connect students with other services. Clara needed to know who could sign a burial permit.</p><p class="aside">She could not recall anyone offering to help her work through the decisions that came first.</p></div></div></section>
-<section class="timeline"><div class="spread"><h2 class="">Clara’s first weeks and what followed</h2><small class="">FROM A STUDENT INTERVIEW</small></div><div class="three"><div><h3 class="">Burial arrangements</h3><p class="">When her father’s spouse could not be reached, Clara signed the burial permit herself.</p></div><div><h3 class="">Life insurance</h3><p class="">She described a search with “14 different steps” and several dead ends as coursework continued.</p></div><div><h3 class="">Leaving school</h3><p class="">Clara withdrew that semester. Once she was no longer enrolled, she lost access to the campus grief group.</p></div></div></section>
-<section class="methods"><header><small class="">RESEARCH DESIGN</small><small class="">02   /   METHODS</small></header><h2 class="">How we compared two perspectives</h2><div class="three"><div><div class="count">18</div><h3 class="">campus partners</h3><p class="">We mapped referrals across 13 campus offices and asked how staff hoped a student would move between them.</p></div><div><div class="count">8</div><h3 class="">student interviews</h3><p class="">Students ranked resources by how comfortable they felt approaching each one. We looked for patterns across interviews and examined where accounts differed.</p></div><div><div class="count">9</div><h3 class="">workshop participants</h3><p class="">Staff from seven offices compared our preliminary findings with their own experiences and identified gaps in support.</p></div></div><div class="cols"><figure><a class="zoom" href="../assets/img/roof/card-faculty-baseline.jpg"><img src="../assets/img/roof/card-faculty-baseline.jpg" alt="Preparing faculty and graduate student instructors"></a><small class="">01    /    PREPARING FACULTY AND GRADUATE STUDENT INSTRUCTORS</small></figure><figure><a class="zoom" href="../assets/img/roof/card-culture-of-care.jpg"><img src="../assets/img/roof/card-culture-of-care.jpg" alt="Making it easier to ask for support"></a><small class="">02    /    MAKING IT EASIER TO ASK FOR SUPPORT</small></figure></div><div class="ethics"><h3 class="">Interview ethics</h3><p class="">Students chose how to describe their loss and which topics to avoid. We asked about school and support. They could participate without recounting the death itself.</p></div></section>
 
-<section class="campus"><header><small class="">THE CAMPUS PERSPECTIVE</small><small class="">03   /   THE DOORS MODEL</small></header><h2 class="">Any door could be a way in.</h2><p class="big">Campus partners hoped a student could begin with someone they trusted. From there, the people they met would take on the work of finding the right support.</p><div class="doors"><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 275 213 126" class="door0" aria-hidden="true">
+<section class="overview">
+  <header><small>Reach Out First</small><small>Overview   /   30 seconds</small></header>
+  <h1>The Social and Institutional Dimensions of Student Grief and Bereavement</h1>
+  <div class="pair">
+    <div class="abstract">
+      <p><em>A qualitative investigation of how students seek and receive support at a decentralized university. We used the findings to propose a learning circle series on grief and case-based training for instructors.</em></p>
+      <div class="topics">Social Support · Help-Seeking Behavior · Interpersonal Trust · Participatory Design</div>
+      <div class="resources">
+        <a href="mailto:emillin@umich.edu?subject=Reach%20Out%20First%20findings%20report">Request research report <i aria-hidden="true" class="arrow"></i></a>
+        <a href="https://sorenjang.com/ROF/">View presentation <i aria-hidden="true" class="arrow"></i></a>
+      </div>
+    </div>
+    <dl class="project-info">
+      <div><dt>My role</dt><dd>Founder, Research &amp; Strategy Lead</dd></div>
+      <div><dt>Institution</dt><dd>University of Michigan</dd></div>
+      <div><dt>Funding</dt><dd>Life-Changing Education</dd></div>
+      <div><dt>Recognition</dt><dd>Campus of the Future Fellowship</dd></div>
+      <div><dt>Duration</dt><dd>February 2026 – December 2026 (Phase&nbsp;One)</dd></div>
+    </dl>
+  </div>
+</section>
+<figure class="hero"><a class="zoom" href="../assets/img/roof/working-session.jpg"><img src="../assets/img/roof/working-session.jpg" alt="Campus partners working together at the Trotter Multicultural Center."></a><figcaption><small>CAMPUS PARTNER WORKING SESSION    /    NOV 17, 2026</small></figcaption></figure>
+
+
+<nav class="contents" aria-label="Reach Out First sections">
+  <a href="#summary">Summary</a>
+  <a href="#origins">Origins</a>
+  <a href="#design">Study design</a>
+  <a href="#models">Doors model</a>
+  <a href="#students">Tangled thread</a>
+  <a href="#findings">Findings</a>
+  <a href="#workshop">Workshop</a>
+  <a href="#proposals">Proposals</a>
+  <a href="#outcomes">Outcomes</a>
+</nav>
+
+<section class="summary" id="summary">
+  <div class="pair">
+    <aside class="contribution">
+      <h2>My contribution</h2>
+      <p>Project conceptualization and research strategy, qualitative research design, campus partner interviews across 13 offices, four of eight student interviews, qualitative analysis and framework development, workshop facilitation and synthesis, research writing and presentation to university leadership.</p>
+    </aside>
+    <div>
+      <h2>One-minute summary</h2>
+      <p>Campus partners at the University of Michigan shared an aspiration. Wherever a grieving student began, the person they trusted enough to confide in would connect them with the help they needed.</p>
+      <p class="takeaway">The very circumstances that give rise to a student’s need for support may also diminish their capacity to seek it.</p>
+      <p>Through conversations with 18 campus partners across 13 offices and interviews with eight bereaved students, we examined how this vision corresponded with students’ experiences.</p>
+      <p>I developed two complementary frameworks. The <strong>doors model</strong> represents how campus partners envisioned students navigating support. The <strong>tangled thread framework</strong> illustrates how capacity, time, resources, norms and trust shape students’ ability to use it.</p>
+      <p>Read together, the two suggest that whether a student reaches support may depend less on how much support exists than on whether it already lies within the student’s everyday life. This finding informed our proposals for learning circles, instructor training and proactive outreach.</p>
+    </div>
+  </div>
+</section>
+
+<section id="origins" class="study-part">
+  <header><small>Full case study</small><small>01   /   Research origins</small></header>
+  <h2>From a student proposal to a funded research initiative</h2>
+  <div class="pair">
+    <div class="credits"><small>Research co-leads</small>Emily Lin and Seorin Jang</div>
+    <div>
+      <p>Reach Out First began as a proposal I developed for Michigan’s Campus of the Future Student Idea Showcase. Seorin Jang joined me as a research partner.</p>
+      <p>The Office of the Vice Provost for Undergraduate Education, then developing academic guidance for bereaved students, invited us to explore how a student-led study might complement its work.</p>
+      <p>How did students themselves experience the support being developed on their behalf? Through the Campus of the Future Fellowship, we secured funding from Life-Changing Education to investigate that question.</p>
+    </div>
+  </div>
+</section>
+
+<section id="design" class="study-part">
+  <header><small>Full case study</small><small>02   /   Research design</small></header>
+  <h2>Investigating bereavement from two perspectives</h2>
+  <dl class="sample"><div><dt>Campus partners across 13 offices</dt><dd class="count">18</dd></div>
+<div><dt>Student interviews with resource card sorting</dt><dd class="count">8</dd></div>
+<div><dt>Campus partners from 7 offices at the working session</dt><dd class="count">9</dd></div></dl>
+  <div class="pair">
+    <h3>Mapping institutional support</h3>
+    <div><p>We mapped how offices referred students to one another, when staff involved colleagues and who took responsibility for following up.</p></div>
+  </div>
+  <div class="pair">
+    <h3>Understanding the student experience</h3>
+    <div><p>Students described whom they approached as their needs changed. They sorted campus resources twice, first by familiarity, then by how comfortable they would feel approaching each one after a loss.</p><p>One student recognized an office from course syllabi as a place to contest a grade. They were unsure what else it could help with.</p><p class="insight">Recognition of a resource did not necessarily imply recognition of its relevance to grief.</p></div>
+  </div>
+</section>
+
+<section id="models" class="study-part">
+  <header><small>Full case study</small><small>03   /   Institutional analysis</small></header>
+  <h2>Where support begins</h2>
+  <div class="intro">
+    <p>Campus partners described a network of offices connected through referrals, working relationships and, in some cases, direct introductions between students and staff. Several described this network in terms of doors.</p>
+    <p>From these conversations, I developed the <strong>doors model</strong> to represent how campus partners envisioned students navigating support following a loss.</p>
+  </div>
+  <figure>
+    <div class="doors"><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 275 213 126" class="door0" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -101,7 +397,7 @@
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h3 class="">Entry</h3><p class="">Start with someone the student feels comfortable approaching.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="294 275 213 126" class="door1" aria-hidden="true">
+</svg><h4>Entry</h4><p class="">Start with someone the student feels comfortable approaching.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="294 275 213 126" class="door1" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -182,7 +478,7 @@
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h3 class="">Disclosure</h3><p class="">Share a loss without coming to regret telling someone.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="533 275 213 126" class="door2" aria-hidden="true">
+</svg><h4>Disclosure</h4><p class="">Share a loss without coming to regret telling someone.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="533 275 213 126" class="door2" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -263,7 +559,7 @@
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h3 class="">Person first</h3><p class="">Have needs beyond coursework recognized.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="772 275 213 126" class="door3" aria-hidden="true">
+</svg><h4>Person first</h4><p class="">Have needs beyond coursework recognized.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="772 275 213 126" class="door3" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -344,7 +640,7 @@
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h3 class="">Connection</h3><p class="">Find help that fits as circumstances change.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1011 275 213 126" class="door4" aria-hidden="true">
+</svg><h4>Connection</h4><p class="">Find help that fits as circumstances change.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1011 275 213 126" class="door4" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -425,9 +721,30 @@
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h3 class="">Follow-up</h3><p class="">Know who will check in and whom to return to.</p></div></div><div class="spread staff"><blockquote class="">“I think there are better doors.”</blockquote><small class="">WORKING SESSION PARTICIPANT</small></div></section>
+</svg><h4>Follow-up</h4><p class="">Know who will check in and whom to return to.</p></div></div>
 
-<section class="threads"><header><small class="">THE STUDENT PERSPECTIVE</small><small class="">04   /   THE TANGLED THREAD FRAMEWORK</small></header><h2 class="">Getting to a door takes work.</h2><p class="big">We compared students’ accounts and traced five factors that often overlapped. The circumstances that made help necessary could also make it harder to ask.</p><div class="framework"><div class="factors"><div style="--dot:#9ed7ff"><h3 class="">Capacity</h3><p class="">A student who couldn’t speak about the loss asked a mentor to write to their advisor.</p></div><div style="--dot:#ffbd39"><h3 class="">Time</h3><p class="">One student felt ready to talk months later, then wondered if anyone would still care.</p></div><div style="--dot:#ffffff"><h3 class="">Resources</h3><p class="">Clara had few family members to share the work of settling her father’s affairs.</p></div><div style="--dot:#73baee"><h3 class="">Norms</h3><p class="">One student grew up understanding grief as “a very private, private, private thing.”</p></div><div style="--dot:#fed886"><h3 class="">Trust</h3><p class="">Knowing an office existed meant little to a student who had no relationship with its staff.</p></div></div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="750 307 491 456" class="knot" role="img" aria-label="Five strands representing capacity, time, resources, norms and trust converge in a knot.">
+    <figcaption>Students could encounter these five elements in different orders.</figcaption>
+  </figure>
+  <div class="intro bridge">
+    <p>In this model, a student need not understand how the university is organized. Once they enter a door, the people they meet take on the work of finding the right support.</p>
+    <p class="insight">What remained less clear was how a student came to that first door.</p>
+  </div>
+</section>
+
+<section id="students" class="study-part threads">
+  <header><small>Full case study</small><small>04   /   Student research</small></header>
+  <h2>How students navigate support</h2>
+  <div class="intro">
+    <p>For one student, prioritizing school came at the expense of personal relationships and self-care. For another, schoolwork offered a temporary reprieve. The extent of their grief became apparent only the following semester.</p>
+    <p>In leading the analysis, I compared what students needed at different points in their bereavement with what they had the capacity to pursue. The <strong>tangled thread framework</strong> grew out of five factors that recurred across those accounts.</p>
+  </div>
+  <figure>
+    <div class="framework"><div class="factors"><div style="--dot:#9ed7ff"><h3>Capacity</h3><p>The energy a student has to take on something new.</p></div>
+<div style="--dot:#ffbd39"><h3>Time</h3><p>When a student feels ready to talk and when they have time to seek help.</p></div>
+<div style="--dot:#ffffff"><h3>Resources</h3><p>The people, money and supports a student can draw on.</p></div>
+<div style="--dot:#73baee"><h3>Norms</h3><p>Family and cultural expectations about grieving and asking for help.</p></div>
+<div style="--dot:#fed886"><h3>Trust</h3><p>What a student expects from a person, an office and people in general.</p></div></div>
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="750 307 491 456" class="knot" role="img" aria-label="Five strands representing capacity, time, resources, norms and trust converge in a knot.">
 <path transform="matrix(1,0,0,-1,0,873)" d="M0 0H1280V873H0Z" fill="#142c59"/>
 
 
@@ -475,8 +792,40 @@
 <path transform="matrix(1,0,0,-1,0,873)" stroke-width="1.7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#fed886" d="M1109.9319 426.1612 1112.133 427.14109 1114.2411 428.00575 1116.2521 428.74385 1118.1622 429.34455 1119.9682 429.7976 1121.667 430.09336 1123.2562 430.22294 1124.7337 430.17823 1126.0975 429.9521 1127.3469 429.53834 1128.4808 428.93174 1129.499 428.12825 1130.4017 427.1249 1131.1895 425.91996 1131.8632 424.51277 1132.4246 422.90394 1132.8755 421.0953 1133.2184 419.0899 1133.4558 416.89195 1133.5911 414.50675 1133.6277 411.94087 1133.5695 409.20185 1133.4207 406.2983 1133.1858 403.2398 1132.8695 400.0368 1132.477 396.70057 1132.0133 393.24305 1131.484 389.67689 1130.8945 386.01527 1130.2505 382.2718 1129.5578 378.46034 1128.8222 374.5951 1128.0492 370.69035 1127.2449 366.76029 1126.4149 362.81916 1125.5648 358.88093 1124.7001 354.9591 1123.826 351.06703 1122.9478 347.21736 1122.0703 343.42219 1121.1983 339.69294 1120.3359 336.0401 1119.4874 332.4735 1118.6566 329.002 1117.8468 325.63343 1117.061 322.37458 1116.3021 319.23127 1115.5722 316.20814 1114.8733 313.30873 1114.2068 310.53547 1113.5739 307.88966 1112.9752 305.37153 1112.411 302.98017 1111.8812 300.71363 1111.3853 298.56886 1110.9221 296.54194 1110.4906 294.62806 1110.089 292.82148 1109.7152 291.11573 1109.3671 289.50355 1109.0419 287.9773 1108.7366 286.5285 1108.448 285.14863 1108.1727 283.82856 1107.9072 282.55903 1107.6475 281.33076 1107.3895 280.13429 1107.1294 278.96046 1106.8628 277.8001 1106.5856 276.6446 1106.2933 275.48554 1105.9817 274.31507 1105.6466 273.12593 1105.2838 271.91157 1104.889 270.66615 1104.4586 269.3847 1103.9884 268.06306 1103.4747 266.698 1102.9143 265.2874 1102.3038 263.83009 1101.64 262.32588 1100.9204 260.77583 1100.1423 259.18183 1099.3036 257.547 1098.4022 255.87549 1097.4368 254.17255 1096.4058 252.44422 1095.3085 250.69763 1094.144 248.94092 1092.9124 247.1828 1091.6134 245.43305 1090.2477 243.70185 1088.8157 242.00019 1087.3186 240.33954 1085.7578 238.73175 1084.135 237.18897 1082.452 235.72364 1080.7112 234.34827 1078.9149 233.07532 1077.0662 231.91718 1075.1679 230.88605 1073.2232 229.99378 1071.2357 229.25171 1069.209 228.67072 1067.1469 228.26099 1065.0532 228.03205 1062.9324 227.99243 1060.7882 228.1499 1058.6253 228.51123 1056.4478 229.08209 1054.2603 229.86695 1052.067 230.8692 1049.8728 232.09107 1047.6819 233.53345 1045.4988 235.19605 1043.3281 237.07715 1041.1741 239.17395 1039.0411 241.48224 1036.9336 243.99658 1034.8557 246.71045 1032.8117 249.61603 1030.8053 252.70435 1028.8407 255.96546 1026.9218 259.38844 1025.0521 262.96125 1023.23538 266.67134 1021.47518 270.50514 1019.7747 274.44856 1018.1374 278.48695 1016.5663 282.60523 1015.06436 286.78797 1013.6345 291.01966 1012.2795 295.28443 1011.00198 299.5667 1009.80447 303.8509 1008.6893 308.1217 1007.6588 312.36415 1006.71517 316.56379 1005.8603 320.70668 1005.0963 324.7796 1004.42489 328.77003 1003.84786 332.66639 1003.36666 336.45796 1002.9829 340.13496 1002.698 343.68873 1002.51309 347.11183 1002.4294 350.3977 1002.4479 353.5412 1002.5696 356.53834 1002.7951 359.38618 1003.12527 362.08317 1003.5605 364.62898 1004.1012 367.0243 1004.7476 369.27116 1005.49978 371.37257 1006.3576 373.33268 1007.3209 375.1566 1008.3892 376.85035 1009.56198 378.42097 1010.83828 379.87605 1012.2171 381.22407 1013.6973 382.47404 1015.2775 383.63539 1016.956 384.71806 1018.7308 385.73219 1020.59988 386.6882 1022.56088 387.59648 1024.6111 388.46745 1026.7477 389.31135 1028.9677 390.13819 1031.2675 390.95759 1033.6436 391.77873 1036.092 392.61027 1038.6088 393.4602 1041.1893 394.33576 1043.829 395.24345 1046.5232 396.18885 1049.2665 397.1766 1052.0537 398.21043 1054.8794 399.29295 1057.7378 400.42579 1060.623 401.60948 1063.529 402.84346 1066.4496 404.126 1069.3784 405.4544 1072.3092 406.8249 1075.2354 408.23255 1078.1505 409.67155 1081.0479 411.13508 1083.921 412.6154 1086.7634 414.10404 1089.5686 415.59169 1092.3302 417.06837 1095.0419 418.5235 1097.6974 419.94609 1100.2909 421.32463 1102.8165 422.64738 1105.2688 423.9024 1107.6422 425.07768 1109.9319 426.1612Z"/>
 <path transform="matrix(1,0,0,-1,0,873)" stroke-width="1.7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#fed886" d="M1160.968 385.4038 1163.2742 383.77055 1165.3943 382.05238 1167.3206 380.24937 1169.046 378.36213 1170.5646 376.3918 1171.8715 374.34019 1172.963 372.20954 1173.8364 370.00279 1174.4905 367.72346 1174.9248 365.37559 1175.1404 362.9638 1175.139 360.4933 1174.9241 357.96968 1174.4995 355.3991 1173.8707 352.7882 1173.0438 350.14399 1172.026 347.4737 1170.8255 344.78498 1169.4507 342.08583 1167.9115 339.38423 1166.2179 336.68843 1164.3809 334.00666 1162.4114 331.34724 1160.3213 328.71846 1158.1224 326.1283 1155.827 323.58479 1153.447 321.09559 1150.9949 318.6681 1148.4827 316.3092 1145.9225 314.02558 1143.3259 311.8233 1140.7044 309.7079 1138.0689 307.6844 1135.4298 305.75709 1132.7971 303.9297 1130.1799 302.20533 1127.5869 300.58619 1125.0259 299.07386 1122.5037 297.66914 1120.0267 296.37214 1117.6002 295.1822 1115.2285 294.09773 1112.9154 293.11665 1110.6636 292.23603 1108.4745 291.4522 1106.3494 290.76094 1104.2882 290.15736 1102.29 289.63594 1100.3535 289.19056 1098.4763 288.81489 1096.6553 288.50178 1094.8867 288.24403 1093.1664 288.034 1091.4896 287.86384 1089.8511 287.72554 1088.2451 287.6109 1086.6659 287.51197 1085.1072 287.42048 1083.5626 287.3286 1082.0259 287.22865 1080.4906 287.11305 1078.9506 286.97474 1077.3995 286.807 1075.8317 286.6037 1074.2416 286.35914 1072.6239 286.06819 1070.974 285.7265 1069.2877 285.33033 1067.5614 284.8767 1065.792 284.3634 1063.977 283.789 1062.1151 283.153 1060.205 282.4557 1058.2466 281.69807 1056.2404 280.8822 1054.1878 280.01094 1052.0907 279.0879 1049.952 278.1175 1047.7753 277.1051 1045.5648 276.05665 1043.3253 274.97889 1041.0626 273.8792 1038.7827 272.76564 1036.4924 271.6466 1034.199 270.53138 1031.9099 269.42927 1029.6333 268.35017 1027.3775 267.3042 1025.1508 266.30165 1022.96218 265.3529 1020.8202 264.4685 1018.7337 263.65895 1016.7113 262.9344 1014.76156 262.305 1012.8927 261.78065 1011.11276 261.37074 1009.4292 261.0843 1007.84927 260.92976 1006.3796 260.9151 1005.02609 261.0476 1003.7943 261.33375 1002.6889 261.77937 1001.7139 262.3894 1000.8726 263.16798 1000.1674 264.1183 999.60006 265.24269 999.17117 266.54243 998.8808 268.01789 998.72817 269.66847 998.7115 271.4926 998.82827 273.48774 999.0751 275.65034 999.448 277.97596 999.94216 280.45924 1000.552 283.09388 1001.27139 285.87287 1002.0936 288.78834 1003.0115 291.83168 1004.01718 294.9936 1005.10269 298.26417 1006.2596 301.63294 1007.4792 305.08906 1008.75277 308.62104 1010.07138 312.2173 1011.4261 315.86585 1012.8083 319.5547 1014.2093 323.27149 1015.6206 327.00416 1017.03439 330.74049 1018.4428 334.46846 1019.83877 338.17628 1021.21566 341.85249 1022.5673 345.4859 1023.88858 349.0658 1025.1744 352.58198 1026.4213 356.02479 1027.6259 359.38514 1028.7858 362.6545 1029.8995 365.82524 1030.9666 368.89027 1031.9872 371.8433 1032.9624 374.67884 1033.894 377.39219 1034.7852 379.97938 1035.639 382.43736 1036.4602 384.7637 1037.2538 386.95695 1038.0255 389.01628 1038.7817 390.94163 1039.5296 392.73374 1040.2764 394.39396 1041.03 395.92424 1041.799 397.32725 1042.5917 398.60606 1043.4169 399.76438 1044.2833 400.80625 1045.2 401.73616 1046.1755 402.55888 1047.2188 403.27949 1048.3378 403.9032 1049.5408 404.43547 1050.8353 404.88169 1052.2284 405.24739 1053.7267 405.53797 1055.3357 405.7588 1057.0609 405.91496 1058.9063 406.01148 1060.8754 406.05299 1062.9707 406.04389 1065.1939 405.98823 1067.5454 405.88963 1070.0249 405.7513 1072.6309 405.57609 1075.3607 405.3662 1078.211 405.1236 1081.177 404.84959 1084.253 404.545 1087.4325 404.21028 1090.7077 403.8452 1094.07 403.44935 1097.51 403.02156 1101.0173 402.56047 1104.581 402.06419 1108.1892 401.5305 1111.8295 400.95695 1115.4889 400.34065 1119.1539 399.67857 1122.811 398.9675 1126.4459 398.204 1130.0446 397.3847 1133.5924 396.506 1137.0755 395.5645 1140.4791 394.55683 1143.7898 393.4796 1146.9938 392.32984 1150.0776 391.1046 1153.0288 389.80146 1155.8351 388.4181 1158.4851 386.95268 1160.968 385.4038Z"/>
 
-</svg></div><small class="">FIVE INTERRELATED FACTORS    /    NO FIXED ORDER OR SCORE</small></section>
-<section class="trust"><header><small class="">EVERYDAY ENCOUNTERS</small><small class="">05   /   TRUST AND DISCLOSURE</small></header><h2 class="">An academic reason to write</h2><div class="cols"><div><small class="">AT LEAST</small><div class="count">7 of 8</div><p class="">students contacted an instructor.</p><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="54 466 474 45" class="letters" role="img" aria-label="Seven of eight envelopes are filled to show the minimum number who contacted an instructor.">
+</svg></div>
+
+    <figcaption>The overlap between these factors varied across students and over the course of a single loss.</figcaption>
+  </figure>
+</section>
+
+<section id="findings" class="study-part">
+  <header><small>Full case study</small><small>05   /   Comparative analysis</small></header>
+  <h2>Where the doors model becomes more complicated</h2>
+  <p class="intro">Even when someone else could coordinate support, students often had to recognize its relevance and initiate contact themselves.</p>
+  <table role="table">
+    <caption>Campus partners and students were interviewed independently. Each row brings together separate perspectives.</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Doors model</th><th role="columnheader" scope="col">What campus partners described</th><th role="columnheader" scope="col">What students’ accounts added</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Entry</th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>A student could start with anyone they trust.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>A familiar office might never come to mind after a loss.</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Disclosure</th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>A request about attendance may be the first indication of a death.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>One student told familiar instructors about the death. Others heard only that there was a family emergency.</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Person first</th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>Staff could help students work out what to ask for.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>One student worried that asking to be excused from an assignment due the day of a loss amounted to special treatment.</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Connection</th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>Who contacts instructors varies by school or college.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>A student was unsure where to begin until a faculty mentor wrote to their advisor and arranged a week away.</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Follow-up</th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>A student might decline resources and return months later.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>By the time one student felt ready to talk, they doubted anyone would consider a loss from the previous semester relevant.</td></tr>
+    </tbody>
+  </table>
+  <div class="pair contact-data">
+    <div><small>Contact with instructors</small><div class="count">At least <span>7 of 8</span></div>
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="54 466 474 45" class="letters" role="img" aria-label="Seven of eight envelopes are filled to show the minimum number who contacted an instructor or faculty mentor.">
 <path transform="matrix(1,0,0,-1,0,652)" d="M0 0H1280V652H0Z" fill="#ffffff"/>
 
 
@@ -535,39 +884,38 @@
 
 
 
-</svg><small class="">MINIMUM COUNT    /    STUDENT INTERVIEWS</small></div><div><p class="">A missed class, deadline or exam gave students a reason to contact someone already in their lives. They could trust an instructor to help with coursework and still hesitate to tell them about a death.</p><p class="">A similar pattern emerged outside class. One student had been looking for a peer who understood losing a parent at a young age. They found one over lunch with someone they had met through work.</p></div></div></section>
+</svg>
+      <p>students contacted an instructor or faculty mentor, usually about an absence, a deadline or an exam.</p>
+    </div>
 
-<section class="responses"><small class="">THREE STUDENT ACCOUNTS</small><h2 class="">What happened after the email</h2><div class="tree"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 144 243 328" class="branches" role="img" aria-label="One envelope branches toward three accounts, each illustrating a different response to an academic request.">
-<path transform="matrix(1,0,0,-1,0,545)" d="M0 0H1280V545H0Z" fill="#edf6fd"/>
+    <div>
+      <h3>Trust in an instructor could vary with the nature of the request</h3>
+      <p>Students who expected an instructor to accommodate a missed deadline could still hesitate to tell them about a death.</p>
+      <p>For one student who had grown up understanding grief to be private, professors’ flexibility made it easier to talk about the loss even with those closest to them. Another felt dismissed by one instructor and decided against telling their other two professors.</p>
+    </div>
+  </div>
+  <div class="pair">
+    <h3>How support emerged organically</h3>
+    <div><p>One student spent considerable time looking for peers who understood what it meant to lose a parent at a young age. The connection eventually arose over lunch, through a conversation about family with someone they had met at work.</p><p class="insight">How might a student without an established support network come to know someone they could turn to?</p></div>
+  </div>
+</section>
 
+<section id="workshop" class="study-part">
+  <header><small>Full case study</small><small>06   /   Participatory research</small></header>
+  <h2>Reconsidering the doors model with campus partners</h2>
+  <div class="intro">
+    <p>On November 17, campus partners discussed preliminary findings from our first four student interviews. I designed and co-facilitated the session, then independently synthesized the discussion and written proposals.</p>
+    <p>Campus partners proposed informal gatherings and a designated bereavement advocate. Could students meet a potential advocate at a gathering, before they needed to ask for help?</p>
+  </div>
+  <div class="g g-2 workshop"><figure><a class="zoom" href="../assets/img/roof/card-faculty-baseline.jpg"><img loading="lazy" width="1400" height="630" src="../assets/img/roof/card-faculty-baseline.jpg" alt="Preparing faculty and graduate student instructors"></a><figcaption>PREPARING FACULTY AND GRADUATE STUDENT INSTRUCTORS</figcaption></figure><figure><a class="zoom" href="../assets/img/roof/card-culture-of-care.jpg"><img loading="lazy" width="1360" height="612" src="../assets/img/roof/card-culture-of-care.jpg" alt="Making it easier to ask for support"></a><figcaption>MAKING IT EASIER TO ASK FOR SUPPORT</figcaption></figure></div>
 
-<path transform="matrix(1,0,0,-1,0,545)" d="M62 268V216.16C62 213.95087 63.79086 212.16 66 212.16H146C148.20914 212.16 150 213.95087 150 216.16V268C150 270.20915 148.20914 272 146 272H66C63.79086 272 62 270.20915 62 268Z" fill="#142c59"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#142c59" d="M62 268V216.16C62 213.95087 63.79086 212.16 66 212.16H146C148.20914 212.16 150 213.95087 150 216.16V268C150 270.20915 148.20914 272 146 272H66C63.79086 272 62 270.20915 62 268Z"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M63 215.16 95.44 244.4736"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M149 215.16 116.56 244.4736"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M63 270 103.36 239.6864H108.64L149 270"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#143fa7" d="M150 242C235 242 192 327 288 327"/>
-<path transform="matrix(1,0,0,-1,0,545)" d="M283 327C283 324.2386 285.2386 322 288 322 290.7614 322 293 324.2386 293 327 293 329.7614 290.7614 332 288 332 285.2386 332 283 329.7614 283 327Z" fill="#143fa7"/>
+</section>
 
-
-
-
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b7cfe6" d="M309 264H1225"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#143fa7" d="M150 242C235 242 192 212 288 212"/>
-<path transform="matrix(1,0,0,-1,0,545)" d="M283 212C283 209.23859 285.2386 207 288 207 290.7614 207 293 209.23859 293 212 293 214.76142 290.7614 217 288 217 285.2386 217 283 214.76142 283 212Z" fill="#143fa7"/>
-
-
-
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b7cfe6" d="M309 149H1225"/>
-<path transform="matrix(1,0,0,-1,0,545)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#143fa7" d="M150 242C235 242 192 97 288 97"/>
-<path transform="matrix(1,0,0,-1,0,545)" d="M283 97C283 94.23859 285.2386 92 288 92 290.7614 92 293 94.23859 293 97 293 99.76141 290.7614 102 288 102 285.2386 102 283 99.76141 283 97Z" fill="#143fa7"/>
-
-
-
-
-</svg><div><div><small class="">P4</small><h3 class="">A mentor stepped in</h3><p class="">A mentor wrote on the student’s behalf. The student received a week away from class.</p></div><div><small class="">P2</small><h3 class="">The request ended there</h3><p class="">The student received lecture recordings but no follow-up.</p></div><div><small class="">P8</small><h3 class="">Someone kept checking</h3><p class="">After a brief reply from a professor, another contact took over the emails and checked in.</p></div></div></div></section>
-<section class="rec"><header><small class="">RECOMMENDATIONS</small><small class="">06   /   PROPOSALS FOR PHASE TWO</small></header><h2 class="">Making support part of campus life</h2><p class="big">One student found our study through a notice on a wall. Another learned what an office did from a syllabus. These accounts gave us a starting point for designing ways to reach students before they had to search for help.</p>
-<div class="cols"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 359 492 306" class="circle" role="img" aria-label="An open seat in a discussion circle. Students could listen without sharing a loss.">
+<section id="proposals" class="study-part">
+  <header><small>Full case study</small><small>07   /   Intervention development</small></header>
+  <h2>Bringing support into the ordinary course of a student’s life</h2>
+  <div class="pair proposal">
+    <div><small>Proposed pilot</small><h3>A learning circle series on grief</h3><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 359 492 306" class="circle" role="img" aria-label="An open seat in a discussion circle. Students could listen without sharing a loss.">
 <path transform="matrix(1,0,0,-1,0,1108)" d="M0 0H1280V1108H0Z" fill="#ffffff"/>
 
 
@@ -635,10 +983,51 @@
 
 <path transform="matrix(1,0,0,-1,0,1108)" d="M1004 115V114C1004 101.29742 1014.2974 91 1027 91H1112C1124.7025 91 1135 101.29742 1135 114V115C1135 127.70258 1124.7025 138 1112 138H1027C1014.2974 138 1004 127.70258 1004 115Z" fill="#ffffff"/>
 
-</svg><div><small class="">PROPOSAL 01     /     LEARNING CIRCLES</small><h3 class="">A place to listen first</h3><p class="">We proposed recurring, drop-in conversations about grief, open to anyone. Students could listen, return months later or get to know a facilitator before deciding what to share.</p><p class="">If a student wanted an advocate, the facilitator could help them write to an instructor or contact an office.</p></div></div>
-<div class="cols"><div><small class="">PROPOSAL 02     /     INFORMATION AND OUTREACH</small><h3 class="">A check-in students control</h3><p class="">We recommended putting support information in syllabi and shared campus spaces. At a moment like course withdrawal, a brief message could give students a choice about whether and when to hear from someone.</p></div><aside class="example"><small class="">ILLUSTRATIVE MESSAGE   /   COURSE WITHDRAWAL</small><p class="">Would you like to talk with someone at U-M about support?</p><p class="">You don’t have to explain why you withdrew.</p><div class="opts"><span class="">Yes, reach out</span><span class="">Check in later</span><span class="">No, thanks</span></div></aside></div></section>
-<section class="close cols"><div><h2 class="">Where the work stands</h2><p class="">We shared the findings in a report and presentation. These eight accounts show how support could reach one student and miss another. They cannot tell us how often this happens across campus.</p><p class="">We recommended a second phase to pilot the circles, develop staff training and study what instructors need when a student tells them about a loss.</p><small class="">PHASE ONE FINDINGS    /    DECEMBER 2026</small></div>
-<div><a class="deck" href="https://sorenjang.com/ROF/"><img src="../assets/img/portfolio/slidethumb.png" alt="Reach Out First. Phase One findings, December 2026. Emily Lin and Seorin Jang."></a><div class="resources"><a href="https://sorenjang.com/ROF/">Full presentation <i aria-hidden="true" class="arrow"></i></a><a href="mailto:emillin@umich.edu?subject=Reach%20Out%20First%20findings%20report">Request report <i aria-hidden="true" class="arrow"></i></a></div></div></section>
+</svg></div>
+    <div>
+      <p>One student thought they would have attended a grief group had they known one existed. Later, they wondered whether they would have had time.</p>
+      <p>We proposed recurring conversations where students could listen, return months later or get to know a facilitator who could help them contact an instructor. They could request follow-up separately.</p>
+      <div class="test"><small>What I would test</small><p>Do students who begin without someone to turn to on campus leave knowing whom they could contact later?</p></div>
+    </div>
+  </div>
+  <div class="pair proposal">
+    <div><small>Proposed prototypes</small><h3>Case-based training for instructors</h3></div>
+    <div>
+      <p>A request about a missed class might be the first indication of a loss. We proposed training in how to respond, with additional practice for instructors who help students coordinate support across courses.</p>
+      <details class="exercise">
+        <summary>Explore a sample module <span>A request about missed classes</span></summary>
+        <div><p>Illustrative exercise developed for this case study. The scenario is fictional.</p><h4>Scenario</h4><p>A student has missed two classes because of a family emergency. They ask whether they can make up a quiz. They have shared no further details.</p>
+<h4>For every instructor</h4><p>Draft a reply that addresses the quiz and gives the student a way to discuss any other help they might need. What could you offer without asking them to explain the emergency?</p>
+<h4>For instructors coordinating further support</h4><p>The student later tells you about a death in the family and asks for help contacting their other instructors. What would you agree on together before writing to anyone? Who would follow up?</p></div>
+      </details>
+      <div class="test"><small>What I would test</small><p>After reading an instructor’s reply, can students identify their academic options and decide for themselves how much to disclose?</p></div>
+    </div>
+  </div>
+  <div class="pair proposal">
+    <div><small>Proposed outreach</small><h3>A check-in at course withdrawal</h3></div>
+    <div>
+      <p>One student often left a staff member’s emails unanswered, yet receiving them helped them feel less alone. We proposed an automated check-in at course withdrawal. Students could choose whether and when to hear from someone and consent to sharing their response with a campus office.</p>
+      <div class="test"><small>What I would test</small><p>Can students tell who would receive their information and choose whether or when to hear from someone?</p></div>
+    </div>
+  </div>
+</section>
 
+<section id="outcomes" class="study-part">
+  <header><small>Full case study</small><small>08   /   Research outcomes</small></header>
+  <h2>Extending the research to those who provide support</h2>
+  <div class="pair outcome">
+    <div><a class="deck" href="https://sorenjang.com/ROF/"><img loading="lazy" width="490" height="276" src="../assets/img/portfolio/slidethumb.png" alt="Reach Out First. Phase One findings, December 2026. Emily Lin and Seorin Jang."></a><div class="resources"><a href="https://sorenjang.com/ROF/">Full presentation <i aria-hidden="true" class="arrow"></i></a><a href="mailto:emillin@umich.edu?subject=Reach%20Out%20First%20findings%20report">Request report <i aria-hidden="true" class="arrow"></i></a></div></div>
+
+    <div>
+      <p>I authored the Phase One report and led our December presentation to the Vice Provost for Undergraduate Education and our faculty mentor. They invited us to develop a second-phase proposal.</p>
+      <p>We discussed piloting learning circles with a campus wellness partner. We also proposed extending the research to instructors. We knew what it meant for students to receive a reply about a missed class. What did instructors need when deciding how to respond?</p>
+      <aside class="scope"><small>Scope</small><p>Eight interviews cannot tell us how common these experiences are across campus. Phase Two funding and implementation were unconfirmed at the close of Phase One.</p></aside>
+    </div>
+  </div>
+  <details class="sources">
+    <summary>Research notes   ·   Sources by section</summary>
+    <div><p>All participant accounts are paraphrased.</p><dl><div><dt>Project and leadership</dt><dd>Phase One Findings Report, cover and pp. 1, 3–4. Student Idea Showcase and award correspondence.</dd></div><div><dt>Methods</dt><dd>Report pp. 3–4. The presentation included preliminary findings from four interviews. Eight were included in the final analysis. The workshop participants overlap with the campus partners.</dd></div><div><dt>Models and summary</dt><dd>Report pp. 1, 4–9, figures 1–4.</dd></div><div><dt>Comparison table</dt><dd>Report p. 9, figure 4.</dd></div><div><dt>Contact with instructors</dt><dd>Report pp. 7–9.</dd></div><div><dt>Learning circles</dt><dd>Report pp. 7, 10–11.</dd></div><div><dt>Learning modules</dt><dd>Report pp. 9, 12. The practice exercise is an illustrative scenario written for this portfolio, not participant testimony.</dd></div><div><dt>Information and follow-up</dt><dd>Report pp. 10–12. Automated outreach was a team proposal.</dd></div><div><dt>Next phase</dt><dd>Report p. 12 and the team’s December 17 meeting debrief. The proposed evaluation questions are prospective.</dd></div></dl></div>
+  </details>
+</section>
 <footer><a class="name" href="../index.html">Emily Lin</a><small>NEXT RESEARCH PROJECT</small><a href="tfgbv.html" class="next">Designing for digital safety <i aria-hidden="true" class="arrow"></i></a></footer>
  <nav id="contact" aria-label="More links" class="footlinks"><a href="mailto:emillin@umich.edu">emillin@umich.edu</a><a href="../publications.html">Publications</a><a href="../talks.html">Talks</a><a href="../Emily-Lin-CV.pdf">CV ↗</a><a href="#main">Back to top ↑</a></nav></main><script defer src="../assets/js/research.js"></script></body></html>
