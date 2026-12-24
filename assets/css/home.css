@@ -31,7 +31,9 @@ nav a:hover,.social a:hover,footer a:hover{text-decoration:underline;text-underl
 .title .arr{width:.67em;height:.67em;margin-right:.11em;stroke-width:1.5}
 .lead .title{font-size:3.75cqw;letter-spacing:-.054em;margin-top:.68cqw;margin-bottom:.4cqw}
 .project p{font:400 1.796875cqw/1.22 var(--serif);letter-spacing:-.016em}
-.lead p{letter-spacing:0}
+.lead p{letter-spacing:0;text-wrap:balance}
+.lead .project-role{display:block;margin-top:.65em;line-height:1.4;text-wrap:balance}
+@media(max-width:440px){.project-role .role-separator{display:none}.project-role span:last-child{display:block}}
 .project:hover .arr,.project:focus-visible .arr{transform:translate(3px,-3px)}
 .below{margin:0 4.140625cqw}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:3.28cqw;padding:4.21875cqw 0 3.02cqw}
@@ -65,7 +67,7 @@ footer .arr{transform:rotate(-45deg)}
 .portrait{width:min(100%,435px);margin:auto;aspect-ratio:515/670;container-type:inline-size}
 .portrait>img{object-position:50% 0}h1{font-size:20.93cqw;left:5.437cqw;top:4.35cqw}.spine{font-size:2.7cqw;right:3%;top:29%}.location{font-size:2.8cqw}.reader{width:26%;bottom:10%}
 .feature,.below{margin:0 5vw}.feature{padding-bottom:25px}nav{font-size:clamp(12px,3.35vw,17px);height:60px}.intro{font-size:clamp(25px,5.65vw,34px);margin:24px 0;line-height:1.13}.intro br{display:none}
-.small{font-size:11px}.index{margin-bottom:12px}.slide{width:40%;right:4%;top:39%}.title,.lead .title{font-size:clamp(25px,6.35vw,34px);margin:10px 0 6px}.project p,.about p{font-size:19px;line-height:1.32}
+.small{font-size:11px}.index{margin-bottom:12px}.slide{width:40%;right:4%;top:25cqw}.title,.lead .title{font-size:clamp(25px,6.35vw,34px);margin:10px 0 6px}.project p,.about p{font-size:19px;line-height:1.32}
 .pair,.about,.banner{display:flex;flex-direction:column;padding:25px 0;gap:28px}.banner{flex-direction:column-reverse;align-items:stretch;gap:0}.banner .photo,.pair .photo{margin-bottom:16px}
 .banner .photo{aspect-ratio:1.75}.about h2{font-size:36px}.social{margin-top:12px;font-size:clamp(12px,3.6vw,15px);gap:4vw}.about{gap:12px}footer{height:73px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}
@@ -78,7 +80,7 @@ footer .arr{transform:rotate(-45deg)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .slide img{height:auto}.photo img{display:block}
 @media (min-width:761px) and (max-width:1000px){.small,.location{font-size:11px}nav,.social,footer{font-size:14px}.project p,.about p{font-size:17px}.feature{padding-bottom:12px}}
-@media(max-width:370px){.social{flex-wrap:wrap}.slide{top:34%}}
+@media(max-width:370px){.social{flex-wrap:wrap}}
 
 /* Keep both columns in proportion on short, wide screens. */
 @supports (grid-template-rows:subgrid) {
@@ -96,7 +98,7 @@ footer .arr{transform:rotate(-45deg)}
     /* Share the photo row with the deck so wrapped captions stay clear. */
     .lead {
       display:grid;
-      grid-template-rows:minmax(21cqw, 1fr) auto auto;
+      grid-template-rows:minmax(18.5cqw, 1fr) auto auto;
     }
     .lead .project {
       display:grid;

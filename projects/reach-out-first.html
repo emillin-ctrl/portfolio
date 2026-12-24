@@ -193,7 +193,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 .topics { margin-top:1.2em; font:600 clamp(15px,1.18cqw,18px)/1.55 var(--sans); text-wrap:balance }
 .abstract .resources { margin-top:1.2em; font-size:clamp(15px,1.22cqw,18px); gap:1em 2em; flex-wrap:wrap; color:var(--b) }
 .summary h2 { margin-bottom:.75em }
-.summary .contribution p { font:400 clamp(16px,1.25cqw,19px)/1.6 var(--sans); color:#3d5374; max-width:34ch }
+.summary .contribution :is(p, .participants) { font:400 clamp(16px,1.25cqw,19px)/1.6 var(--sans); color:#3d5374; max-width:34ch }
 .summary strong, .intro strong { font:700 .95em/1.3 var(--sans); letter-spacing:-.02em }
 .insight { font:italic clamp(22px,2.07cqw,31px)/1.35 Georgia,serif; color:var(--b); letter-spacing:-.025em }
 .bridge { margin-block:var(--space) 0 }
@@ -212,7 +212,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
   .abstract .resources { gap:1em 1.5em }
   .project-info { border-top:1px solid var(--line); padding-top:17px }
   .project-info div + div { margin-top:.35em }
-  .summary .contribution p { max-width:unset }
+  .summary .contribution :is(p, .participants) { max-width:unset }
   .summary .contribution { padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:24px }
   .contents { font-size:clamp(13px,3.6vw,16px); gap:0 8px }
   .contents a { display:flex; align-items:center; min-height:44px; padding:6px 0 }
@@ -226,6 +226,8 @@ summary span { display:block; font-weight:500; color:var(--n) }
   font-size:clamp(20px,1.78cqw,27px);
   margin:1.35em 0 .55em;
 }
+.participants { list-style:none; margin:0; padding:0 }
+.participants li + li { margin-top:.7em }
 .impact-note { margin-top:1.6em; border-top:1px solid var(--line) }
 .impact-note h3 { margin-top:1em; color:var(--b) }
 .impact { margin-block:var(--space); padding:var(--space) var(--inset); background:#edf6fd }
@@ -300,12 +302,17 @@ summary span { display:block; font-weight:500; color:var(--n) }
       <h2>My contribution</h2>
       <p>Project conceptualization and research strategy, qualitative research design, campus partner interviews across 13 offices, four of eight student interviews, qualitative analysis and framework development, workshop facilitation and synthesis, research writing and presentation to university leadership.</p>
       <h3>Study participants</h3>
-      <p>In 2026, we spoke with 18 campus partners across 13 offices, interviewed eight students who were grieving the death of a loved one, and brought these two perspectives together in a working session with nine campus partners.</p>
+      <ul class="participants" role="list">
+        <li>We spoke with <strong>18 campus partners across 13 offices</strong>.</li>
+        <li>We interviewed <strong>8 bereaved students</strong>.</li>
+        <li><strong>9 campus partners from 7 offices</strong> joined the working session.</li>
+      </ul>
     </aside>
     <div>
       <h2>One-minute summary</h2>
       <p>In our conversations, campus partners envisioned a university where a student could approach anyone they felt comfortable confiding in and be connected with the appropriate support.</p>
       <p>Students who knew of an office did not connect it with grief, and some doubted their loss was serious enough to bring to one.</p>
+      <p><strong>At least 7 of 8 students</strong> contacted an instructor or faculty mentor, usually about an absence, a deadline or an exam.</p>
       <p class="takeaway">Much of the support students described arose organically, through the people and places already part of their everyday lives.</p>
       <div class="impact-note">
         <h3><a href="#impact">Impact <span aria-hidden="true">↓</span></a></h3>
@@ -319,12 +326,12 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <section id="impact" class="impact">
   <header><h2>Impact</h2><small>University of Michigan   /   Fall 2026</small></header>
   <div class="pair milestone">
-    <div><small>November 17   /   Working session</small><h3>15 proposals for bereavement support</h3></div>
-    <div><p>On November 17, 2026, nine campus partners from seven offices joined us at the Trotter Multicultural Center for a working session on campus support for bereaved students.</p>
+    <div><small>November 17   /   Working session</small><h3>7 campus offices brought together</h3></div>
+    <div><p>At the Trotter Multicultural Center, 9 campus partners from 7 offices discussed preliminary findings from our first four student interviews.</p>
       <p>Campus partners proposed several ways of addressing the difficulties they identified, including foundational training for faculty and staff, a designated bereavement advocate and provisions for continued contact with students.</p></div>
   </div>
   <div class="pair milestone">
-    <div><small>December 9   /   Student Life Lead</small><h3>Building a grief support community</h3></div>
+    <div><small>December 9   /   Student Life Lead</small><h3>Informing campus initiatives on grief and bereavement</h3></div>
     <div><p>A campus partner credited our collaboration as a source of inspiration for their Student Life Lead project. They featured Reach Out First in a recommendation to build an accessible grief-specific support community where students could decide whether and when to share a loss.</p></div>
   </div>
   <div class="pair milestone">
