@@ -220,6 +220,36 @@ summary span { display:block; font-weight:500; color:var(--n) }
   .study-part header { gap:6px; align-items:baseline }
   .study-part header small { white-space:normal }
 }
+
+/* Impact and supporting evidence */
+.contribution h3, .impact-note h3 {
+  font-size:clamp(20px,1.78cqw,27px);
+  margin:1.35em 0 .55em;
+}
+.impact-note { margin-top:1.6em; border-top:1px solid var(--line) }
+.impact-note h3 { margin-top:1em; color:var(--b) }
+.impact { margin-block:var(--space); padding:var(--space) var(--inset); background:#edf6fd }
+.impact header { align-items:baseline }
+.impact h2 { margin:0; font-size:clamp(44px,5.1cqw,76px); letter-spacing:-.055em }
+.milestone:first-of-type { padding-top:var(--space) }
+.milestone small { white-space:normal; margin-bottom:.75em }
+.milestone h3 { font-size:clamp(23px,2.1cqw,32px) }
+.source-link { display:inline-block; color:var(--b); margin-top:1.8em; font:700 var(--caption)/1.45 var(--sans) }
+.factor-key { display:block; margin-top:.45em; color:var(--b); font:500 var(--caption)/1.4 var(--sans); letter-spacing:0 }
+.session-quote { padding-block:calc(.8 * var(--space)); margin:var(--space) 0; border-block:1px solid var(--line) }
+.session-quote blockquote { color:var(--b); font-size:clamp(29px,3.35cqw,51px); text-wrap:balance }
+.session-quote figcaption { margin-top:.75em }
+@media(max-width:1130px) {
+  .contents { display:grid; grid-template-columns:repeat(5,1fr); gap:0 12px; padding-block:10px }
+  .contents a { padding:12px 0 }
+}
+@media(max-width:720px) {
+  .contents { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:15px }
+  .contents a { padding:7px 0 }
+  .impact header { display:block }
+  .impact header small { margin-top:10px; white-space:normal }
+  .factor-key { margin-top:.2em }
+}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -234,6 +264,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
       <p><em>A qualitative investigation of how students seek and receive support at a decentralized university. We used the findings to propose a learning circle series on grief and case-based training for instructors.</em></p>
       <div class="topics">Social Support · Help-Seeking Behavior · Interpersonal Trust · Participatory Design</div>
       <div class="resources">
+        <a href="#impact">Impact ↓</a>
         <a href="mailto:emillin@umich.edu?subject=Reach%20Out%20First%20findings%20report">Request research report <i aria-hidden="true" class="arrow"></i></a>
         <a href="https://sorenjang.com/ROF/">View presentation <i aria-hidden="true" class="arrow"></i></a>
       </div>
@@ -252,6 +283,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 
 <nav class="contents" aria-label="Reach Out First sections">
   <a href="#summary">Summary</a>
+  <a href="#impact">Impact</a>
   <a href="#origins">Origins</a>
   <a href="#design">Study design</a>
   <a href="#models">Doors model</a>
@@ -267,16 +299,39 @@ summary span { display:block; font-weight:500; color:var(--n) }
     <aside class="contribution">
       <h2>My contribution</h2>
       <p>Project conceptualization and research strategy, qualitative research design, campus partner interviews across 13 offices, four of eight student interviews, qualitative analysis and framework development, workshop facilitation and synthesis, research writing and presentation to university leadership.</p>
+      <h3>Study participants</h3>
+      <p>In 2026, we spoke with 18 campus partners across 13 offices, interviewed eight students who were grieving the death of a loved one, and brought these two perspectives together in a working session with nine campus partners.</p>
     </aside>
     <div>
       <h2>One-minute summary</h2>
-      <p>Campus partners at the University of Michigan shared an aspiration. Wherever a grieving student began, the person they trusted enough to confide in would connect them with the help they needed.</p>
-      <p class="takeaway">The very circumstances that give rise to a student’s need for support may also diminish their capacity to seek it.</p>
-      <p>Through conversations with 18 campus partners across 13 offices and interviews with eight bereaved students, we examined how this vision corresponded with students’ experiences.</p>
-      <p>I developed two complementary frameworks. The <strong>doors model</strong> represents how campus partners envisioned students navigating support. The <strong>tangled thread framework</strong> illustrates how capacity, time, resources, norms and trust shape students’ ability to use it.</p>
-      <p>Read together, the two suggest that whether a student reaches support may depend less on how much support exists than on whether it already lies within the student’s everyday life. This finding informed our proposals for learning circles, instructor training and proactive outreach.</p>
+      <p>In our conversations, campus partners envisioned a university where a student could approach anyone they felt comfortable confiding in and be connected with the appropriate support.</p>
+      <p>Students who knew of an office did not connect it with grief, and some doubted their loss was serious enough to bring to one.</p>
+      <p class="takeaway">Much of the support students described arose organically, through the people and places already part of their everyday lives.</p>
+      <div class="impact-note">
+        <h3><a href="#impact">Impact <span aria-hidden="true">↓</span></a></h3>
+        <p>A campus partner cited Reach Out First in a recommendation to build a grief support community. University leadership invited us to propose a second phase and explore a learning circle pilot with Wolverine Wellness.</p>
+      <p>The series would provide opportunities for members of the campus community to learn about grief through facilitated conversations with one another, regardless of whether they had experienced a recent loss themselves.</p>
+      </div>
     </div>
   </div>
+</section>
+
+<section id="impact" class="impact">
+  <header><h2>Impact</h2><small>University of Michigan   /   Fall 2026</small></header>
+  <div class="pair milestone">
+    <div><small>November 17   /   Working session</small><h3>15 proposals for bereavement support</h3></div>
+    <div><p>On November 17, 2026, nine campus partners from seven offices joined us at the Trotter Multicultural Center for a working session on campus support for bereaved students.</p>
+      <p>Campus partners proposed several ways of addressing the difficulties they identified, including foundational training for faculty and staff, a designated bereavement advocate and provisions for continued contact with students.</p></div>
+  </div>
+  <div class="pair milestone">
+    <div><small>December 9   /   Student Life Lead</small><h3>Building a grief support community</h3></div>
+    <div><p>A campus partner credited our collaboration as a source of inspiration for their Student Life Lead project. They featured Reach Out First in a recommendation to build an accessible grief-specific support community where students could decide whether and when to share a loss.</p></div>
+  </div>
+  <div class="pair milestone">
+    <div><small>December 17   /   University leadership</small><h3>An invitation to develop a second phase</h3></div>
+    <div><p>The Vice Provost for Undergraduate Education encouraged us to explore a learning circle pilot with Wolverine Wellness. Our faculty mentor asked what evidence existed for similar approaches to bereavement support.</p></div>
+  </div>
+  <a class="source-link" href="#scope">Sources and scope ↓</a>
 </section>
 
 <section id="origins" class="study-part">
@@ -288,6 +343,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
       <p>Reach Out First began as a proposal I developed for Michigan’s Campus of the Future Student Idea Showcase. Seorin Jang joined me as a research partner.</p>
       <p>The Office of the Vice Provost for Undergraduate Education, then developing academic guidance for bereaved students, invited us to explore how a student-led study might complement its work.</p>
       <p>How did students themselves experience the support being developed on their behalf? Through the Campus of the Future Fellowship, we secured funding from Life-Changing Education to investigate that question.</p>
+      <aside class="scope"><small>Okanagan Charter   /   Campus context</small><p>At our November working session, a campus partner involved in implementing the Okanagan Charter described Reach Out First as a companion to the bereavement guidance already developed with campus colleagues and deans.</p></aside>
     </div>
   </div>
 </section>
@@ -300,11 +356,15 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <div><dt>Campus partners from 7 offices at the working session</dt><dd class="count">9</dd></div></dl>
   <div class="pair">
     <h3>Mapping institutional support</h3>
-    <div><p>We mapped how offices referred students to one another, when staff involved colleagues and who took responsibility for following up.</p></div>
+    <div><p>First, through conversations with campus partners, we mapped existing resources, referral processes and the relationships between offices.</p></div>
   </div>
   <div class="pair">
     <h3>Understanding the student experience</h3>
-    <div><p>Students described whom they approached as their needs changed. They sorted campus resources twice, first by familiarity, then by how comfortable they would feel approaching each one after a loss.</p><p>One student recognized an office from course syllabi as a place to contest a grade. They were unsure what else it could help with.</p><p class="insight">Recognition of a resource did not necessarily imply recognition of its relevance to grief.</p></div>
+    <div><p>Second, through individual interviews and a resource card-sorting activity, we explored students’ experiences of bereavement, their perceptions of campus resources and how their needs evolved over time. We analyzed these accounts inductively, identifying recurring patterns while attending to differences in individual circumstances.</p></div>
+  </div>
+  <div class="pair">
+    <h3>Collaborative working session</h3>
+    <div><p>Finally, in a collaborative working session on November 17, 2026, we brought these two perspectives together. Campus partners examined preliminary findings from the first round of student interviews and identified opportunities for improving support.</p></div>
   </div>
 </section>
 
@@ -312,8 +372,8 @@ summary span { display:block; font-weight:500; color:var(--n) }
   <header><small>Full case study</small><small>03   /   Institutional analysis</small></header>
   <h2>Where support begins</h2>
   <div class="intro">
-    <p>Campus partners described a network of offices connected through referrals, working relationships and, in some cases, direct introductions between students and staff. Several described this network in terms of doors.</p>
-    <p>From these conversations, I developed the <strong>doors model</strong> to represent how campus partners envisioned students navigating support following a loss.</p>
+      <p>Across our conversations with campus partners, a recurring consideration was how a grieving student might find their way to the support most appropriate to their circumstances. They described this as the work of a shared network of offices with different responsibilities and areas of expertise, connected through referrals, working relationships and, in some cases, direct introductions between students and staff.</p>
+      <p>We came to understand this vision through what we call the <strong>doors model</strong>. Central to the model was the idea that a student should be able to approach anyone they felt comfortable confiding in and, wherever they began, be received with care and connected with someone equipped to address their needs.</p>
   </div>
   <figure>
     <div class="doors"><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 275 213 126" class="door0" aria-hidden="true">
@@ -397,7 +457,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h4>Entry</h4><p class="">Start with someone the student feels comfortable approaching.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="294 275 213 126" class="door1" aria-hidden="true">
+</svg><h4>Entry</h4><p>A student can begin with someone they feel comfortable approaching, regardless of that person’s role within the university.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="294 275 213 126" class="door1" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -478,7 +538,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h4>Disclosure</h4><p class="">Share a loss without coming to regret telling someone.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="533 275 213 126" class="door2" aria-hidden="true">
+</svg><h4>Disclosure</h4><p>A student feels comfortable sharing the circumstances of their loss and does not come to regret having done so.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="533 275 213 126" class="door2" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -559,7 +619,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h4>Person first</h4><p class="">Have needs beyond coursework recognized.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="772 275 213 126" class="door3" aria-hidden="true">
+</svg><h4>Person first</h4><p>A student is recognized as a person experiencing a loss, with needs that may extend beyond their academic responsibilities.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="772 275 213 126" class="door3" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -640,7 +700,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h4>Connection</h4><p class="">Find help that fits as circumstances change.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1011 275 213 126" class="door4" aria-hidden="true">
+</svg><h4>Connection</h4><p>A student is connected with support appropriate to their circumstances, including as those circumstances change.</p></div><div><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1011 275 213 126" class="door4" aria-hidden="true">
 <path transform="matrix(1,0,0,-1,0,743)" d="M0 0H1280V743H0Z" fill="#ffffff"/>
 
 
@@ -721,13 +781,13 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <path transform="matrix(1,0,0,-1,0,743)" stroke-width=".95" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a1bed9" d="M55 136H1225"/>
 
 
-</svg><h4>Follow-up</h4><p class="">Know who will check in and whom to return to.</p></div></div>
+</svg><h4>Follow-up</h4><p>A student has someone they can return to and who remains attentive to their needs over time.</p></div></div>
 
-    <figcaption>Students could encounter these five elements in different orders.</figcaption>
+    <figcaption>Our synthesis of conversations with campus partners, presented at the November 17 working session.</figcaption>
   </figure>
   <div class="intro bridge">
-    <p>In this model, a student need not understand how the university is organized. Once they enter a door, the people they meet take on the work of finding the right support.</p>
-    <p class="insight">What remained less clear was how a student came to that first door.</p>
+    <p>Taken together, the five elements describe an experience in which a student need not understand how the university is organized, because the people they meet once they enter a “door” will take on the work of finding the right support.</p>
+    <p class="insight">No matter how many doors a university opens, students may still struggle to find one.</p>
   </div>
 </section>
 
@@ -735,14 +795,15 @@ summary span { display:block; font-weight:500; color:var(--n) }
   <header><small>Full case study</small><small>04   /   Student research</small></header>
   <h2>How students navigate support</h2>
   <div class="intro">
-    <p>For one student, prioritizing school came at the expense of personal relationships and self-care. For another, schoolwork offered a temporary reprieve. The extent of their grief became apparent only the following semester.</p>
-    <p>In leading the analysis, I compared what students needed at different points in their bereavement with what they had the capacity to pursue. The <strong>tangled thread framework</strong> grew out of five factors that recurred across those accounts.</p>
+      <p>For one student, prioritizing school came at the expense of their personal relationships and their ability to care for themselves. For another, schoolwork offered a temporary reprieve from grief, the extent of which became apparent only in a subsequent semester.</p>
+      <p>On the other hand, a student who had experienced several losses described how a lighter course load and greater openness among family and friends had made their later experiences of bereavement easier to manage. Furthermore, even within the experience of a single loss, a student’s need for support could change considerably over time.</p>
+      <p>Where the doors model begins with the organization of support around a student, the <strong>tangled thread framework</strong> begins with the circumstances of the student themselves.</p>
   </div>
   <figure>
-    <div class="framework"><div class="factors"><div style="--dot:#9ed7ff"><h3>Capacity</h3><p>The energy a student has to take on something new.</p></div>
-<div style="--dot:#ffbd39"><h3>Time</h3><p>When a student feels ready to talk and when they have time to seek help.</p></div>
+    <div class="framework"><div class="factors"><div style="--dot:#9ed7ff"><h3>Capacity</h3><p>The room a person has to take on something new.</p></div>
+<div style="--dot:#ffbd39"><h3>Time</h3><p>Seeking help takes time that coursework also claims.</p></div>
 <div style="--dot:#ffffff"><h3>Resources</h3><p>The people, money and supports a student can draw on.</p></div>
-<div style="--dot:#73baee"><h3>Norms</h3><p>Family and cultural expectations about grieving and asking for help.</p></div>
+<div style="--dot:#73baee"><h3>Norms</h3><p>What family and culture treat as normal in grief.</p></div>
 <div style="--dot:#fed886"><h3>Trust</h3><p>What a student expects from a person, an office and people in general.</p></div></div>
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="750 307 491 456" class="knot" role="img" aria-label="Five strands representing capacity, time, resources, norms and trust converge in a knot.">
 <path transform="matrix(1,0,0,-1,0,873)" d="M0 0H1280V873H0Z" fill="#142c59"/>
@@ -794,33 +855,43 @@ summary span { display:block; font-weight:500; color:var(--n) }
 
 </svg></div>
 
-    <figcaption>The overlap between these factors varied across students and over the course of a single loss.</figcaption>
+    <figcaption>As these circumstances change, so too do the opportunities a student encounters for support and their ability to make use of them.</figcaption>
   </figure>
 </section>
 
 <section id="findings" class="study-part">
   <header><small>Full case study</small><small>05   /   Comparative analysis</small></header>
-  <h2>Where the doors model becomes more complicated</h2>
-  <p class="intro">Even when someone else could coordinate support, students often had to recognize its relevance and initiate contact themselves.</p>
+  <h2>Where the doors model meets the five factors</h2>
+  <p class="intro">Read together, the two suggest that whether a student reaches support may depend less on how much support exists than on whether it already lies within the student’s everyday life.</p>
   <table role="table">
     <caption>Campus partners and students were interviewed independently. Each row brings together separate perspectives.</caption>
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Doors model</th><th role="columnheader" scope="col">What campus partners described</th><th role="columnheader" scope="col">What students’ accounts added</th></tr></thead>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Doors model</th><th role="columnheader" scope="col">Where campus partners said it becomes difficult</th><th role="columnheader" scope="col">What students’ accounts add</th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Entry</th>
-        <td role="cell"><b aria-hidden="true">Campus partners</b>A student could start with anyone they trust.</td>
-        <td role="cell"><b aria-hidden="true">Students</b>A familiar office might never come to mind after a loss.</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Disclosure</th>
-        <td role="cell"><b aria-hidden="true">Campus partners</b>A request about attendance may be the first indication of a death.</td>
-        <td role="cell"><b aria-hidden="true">Students</b>One student told familiar instructors about the death. Others heard only that there was a family emergency.</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Person first</th>
-        <td role="cell"><b aria-hidden="true">Campus partners</b>Staff could help students work out what to ask for.</td>
-        <td role="cell"><b aria-hidden="true">Students</b>One student worried that asking to be excused from an assignment due the day of a loss amounted to special treatment.</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Connection</th>
-        <td role="cell"><b aria-hidden="true">Campus partners</b>Who contacts instructors varies by school or college.</td>
-        <td role="cell"><b aria-hidden="true">Students</b>A student was unsure where to begin until a faculty mentor wrote to their advisor and arranged a week away.</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Follow-up</th>
-        <td role="cell"><b aria-hidden="true">Campus partners</b>A student might decline resources and return months later.</td>
-        <td role="cell"><b aria-hidden="true">Students</b>By the time one student felt ready to talk, they doubted anyone would consider a loss from the previous semester relevant.</td></tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Entry<span class="factor-key">Trust, norms</span></th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>The person a student approaches first may not be best placed to help, or may not know where to direct them.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>Students who knew of an office did not connect it with grief, and some doubted their loss was serious enough to bring to one.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Disclosure<span class="factor-key">Norms, trust</span></th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>A student may raise missed classes without mentioning a death. Grief can be uncomfortable for campus partners and instructors to raise.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>Students said more to the instructors they knew well, and one told no one outside their family.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Person first<span class="factor-key">Capacity, norms</span></th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>A student in deep grief may not know what to ask for.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>One student had no room to work out a process alone. Another hoped to be excused from an assignment and feared this amounted to wanting special treatment.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Connection<span class="factor-key">Resources, time</span></th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>The path differs by school and college.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>What followed depended on whom a student already had and how long they could wait. One was given a week away through a mentor.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Follow-up<span class="factor-key">Time, capacity</span></th>
+        <td role="cell"><b aria-hidden="true">Campus partners</b>Checking in months later takes a dedicated system and sustained attention.</td>
+        <td role="cell"><b aria-hidden="true">Students</b>Readiness to talk arrived months later, when the loss seemed too old to raise. One student said they would have been too busy for a group even had they known of it.</td>
+      </tr>
     </tbody>
   </table>
   <div class="pair contact-data">
@@ -889,23 +960,33 @@ summary span { display:block; font-weight:500; color:var(--n) }
     </div>
 
     <div>
-      <h3>Trust in an instructor could vary with the nature of the request</h3>
-      <p>Students who expected an instructor to accommodate a missed deadline could still hesitate to tell them about a death.</p>
-      <p>For one student who had grown up understanding grief to be private, professors’ flexibility made it easier to talk about the loss even with those closest to them. Another felt dismissed by one instructor and decided against telling their other two professors.</p>
+      <h3>Recognizing a need for bereavement support</h3>
+      <p>Many expected a request about coursework to be received well, but were less certain how disclosing a loss would be met.</p>
+      <p>What remains largely the responsibility of the student is recognizing the relevance of that support to their own circumstances and initiating contact. Even when that initial contact has been made, a change in circumstances may require the student to undertake much of that work again.</p>
     </div>
   </div>
   <div class="pair">
     <h3>How support emerged organically</h3>
-    <div><p>One student spent considerable time looking for peers who understood what it meant to lose a parent at a young age. The connection eventually arose over lunch, through a conversation about family with someone they had met at work.</p><p class="insight">How might a student without an established support network come to know someone they could turn to?</p></div>
+    <div>
+      <p>One student, for instance, had spent considerable time looking for peers who understood the experience of losing a parent at a young age. The connection they had been looking for eventually arose over lunch, through a conversation about family with someone they had met in the course of their employment.</p>
+      <p class="insight">A student who has no one to recommend a resource must have some other occasion to discover it.</p>
+    </div>
   </div>
 </section>
 
 <section id="workshop" class="study-part">
   <header><small>Full case study</small><small>06   /   Participatory research</small></header>
   <h2>Reconsidering the doors model with campus partners</h2>
+  <div class="intro"><p>On November 17, campus partners discussed preliminary findings from our first four student interviews. I designed and co-facilitated the session, then independently synthesized the discussion and written proposals.</p></div>
+  <figure class="session-quote">
+    <blockquote>“I think there are better doors.”</blockquote>
+    <figcaption><small>Working session participant</small></figcaption>
+  </figure>
   <div class="intro">
-    <p>On November 17, campus partners discussed preliminary findings from our first four student interviews. I designed and co-facilitated the session, then independently synthesized the discussion and written proposals.</p>
-    <p>Campus partners proposed informal gatherings and a designated bereavement advocate. Could students meet a potential advocate at a gathering, before they needed to ask for help?</p>
+      <p>The participant explained that although they could receive a student with care, a colleague elsewhere might be considerably better equipped to address the circumstances that brought the student to them.</p>
+      <p>One participant recalled a student who had initially declined grief resources, only to return several months later expressing an interest in receiving them. The account raised a broader consideration around continuity of support. Even when an initial connection has been made, a change in circumstances may require the student to undertake much of the work of seeking support again.</p>
+      <p>Following the discussion, participants worked in three groups to develop ideas addressing different aspects of the student experience.</p>
+      <p>Several of the opportunities identified by participants informed the recommendations in our Phase One report.</p>
   </div>
   <div class="g g-2 workshop"><figure><a class="zoom" href="../assets/img/roof/card-faculty-baseline.jpg"><img loading="lazy" width="1400" height="630" src="../assets/img/roof/card-faculty-baseline.jpg" alt="Preparing faculty and graduate student instructors"></a><figcaption>PREPARING FACULTY AND GRADUATE STUDENT INSTRUCTORS</figcaption></figure><figure><a class="zoom" href="../assets/img/roof/card-culture-of-care.jpg"><img loading="lazy" width="1360" height="612" src="../assets/img/roof/card-culture-of-care.jpg" alt="Making it easier to ask for support"></a><figcaption>MAKING IT EASIER TO ASK FOR SUPPORT</figcaption></figure></div>
 
@@ -914,6 +995,7 @@ summary span { display:block; font-weight:500; color:var(--n) }
 <section id="proposals" class="study-part">
   <header><small>Full case study</small><small>07   /   Intervention development</small></header>
   <h2>Bringing support into the ordinary course of a student’s life</h2>
+  <p class="intro">We have recommended a second phase of Reach Out First dedicated to developing and evaluating these approaches in collaboration with students, instructors and campus partners.</p>
   <div class="pair proposal">
     <div><small>Proposed pilot</small><h3>A learning circle series on grief</h3><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="55 359 492 306" class="circle" role="img" aria-label="An open seat in a discussion circle. Students could listen without sharing a loss.">
 <path transform="matrix(1,0,0,-1,0,1108)" d="M0 0H1280V1108H0Z" fill="#ffffff"/>
@@ -985,15 +1067,17 @@ summary span { display:block; font-weight:500; color:var(--n) }
 
 </svg></div>
     <div>
-      <p>One student thought they would have attended a grief group had they known one existed. Later, they wondered whether they would have had time.</p>
-      <p>We proposed recurring conversations where students could listen, return months later or get to know a facilitator who could help them contact an instructor. They could request follow-up separately.</p>
+      <p>In particular, the discussion of informal gathering spaces, peer support training and a designated bereavement advocate informed our proposal for a recurring learning circle series.</p>
+      <p>Students could attend without registering or committing to subsequent sessions and participate by listening alone.</p>
+      <p>The recurring nature of the series is central to its design, and for students seeking more individualized assistance, a trained facilitator could also serve as a designated advocate, helping them communicate with instructors and campus offices. Students could request subsequent contact at their discretion, independently of their participation in the series.</p>
       <div class="test"><small>What I would test</small><p>Do students who begin without someone to turn to on campus leave knowing whom they could contact later?</p></div>
     </div>
   </div>
   <div class="pair proposal">
     <div><small>Proposed prototypes</small><h3>Case-based training for instructors</h3></div>
     <div>
-      <p>A request about a missed class might be the first indication of a loss. We proposed training in how to respond, with additional practice for instructors who help students coordinate support across courses.</p>
+      <p>A student might approach an office about missed classes, for instance, with the circumstances surrounding their absence becoming apparent only over the course of a conversation.</p>
+      <p>For campus partners, this would involve developing training modules grounded in students’ experiences, with a common foundation for responding to bereavement and varying levels of involvement, alongside exploring shared processes for coordinating support across offices.</p>
       <details class="exercise">
         <summary>Explore a sample module <span>A request about missed classes</span></summary>
         <div><p>Illustrative exercise developed for this case study. The scenario is fictional.</p><h4>Scenario</h4><p>A student has missed two classes because of a family emergency. They ask whether they can make up a quiz. They have shared no further details.</p>
@@ -1006,7 +1090,8 @@ summary span { display:block; font-weight:500; color:var(--n) }
   <div class="pair proposal">
     <div><small>Proposed outreach</small><h3>A check-in at course withdrawal</h3></div>
     <div>
-      <p>One student often left a staff member’s emails unanswered, yet receiving them helped them feel less alone. We proposed an automated check-in at course withdrawal. Students could choose whether and when to hear from someone and consent to sharing their response with a campus office.</p>
+      <p>We propose describing bereavement support in course materials and in the places students pass. Furthermore, we propose introducing a brief, automated inquiry at selected points in a student’s academic experience. A student withdrawing from a course, for instance, might receive a message asking whether circumstances beyond their coursework contributed to their decision and whether they would welcome assistance. Depending on their response, the university could offer support that might mitigate the consequences of those circumstances or arrange to check in at a later date.</p>
+      <p>With the student’s consent, keywords in their response could be used to direct the inquiry to an appropriate office for review.</p>
       <div class="test"><small>What I would test</small><p>Can students tell who would receive their information and choose whether or when to hear from someone?</p></div>
     </div>
   </div>
@@ -1020,13 +1105,26 @@ summary span { display:block; font-weight:500; color:var(--n) }
 
     <div>
       <p>I authored the Phase One report and led our December presentation to the Vice Provost for Undergraduate Education and our faculty mentor. They invited us to develop a second-phase proposal.</p>
-      <p>We discussed piloting learning circles with a campus wellness partner. We also proposed extending the research to instructors. We knew what it meant for students to receive a reply about a missed class. What did instructors need when deciding how to respond?</p>
-      <aside class="scope"><small>Scope</small><p>Eight interviews cannot tell us how common these experiences are across campus. Phase Two funding and implementation were unconfirmed at the close of Phase One.</p></aside>
+      <p>We also see an opportunity to extend this research to faculty and better understand their own experiences of bereavement at the university.</p>
+      <aside class="scope" id="scope"><small>Scope</small><p>Eight interviews cannot tell us how common these experiences are across campus. Phase Two funding and implementation were unconfirmed at the close of Phase One.</p></aside>
     </div>
   </div>
   <details class="sources">
     <summary>Research notes   ·   Sources by section</summary>
-    <div><p>All participant accounts are paraphrased.</p><dl><div><dt>Project and leadership</dt><dd>Phase One Findings Report, cover and pp. 1, 3–4. Student Idea Showcase and award correspondence.</dd></div><div><dt>Methods</dt><dd>Report pp. 3–4. The presentation included preliminary findings from four interviews. Eight were included in the final analysis. The workshop participants overlap with the campus partners.</dd></div><div><dt>Models and summary</dt><dd>Report pp. 1, 4–9, figures 1–4.</dd></div><div><dt>Comparison table</dt><dd>Report p. 9, figure 4.</dd></div><div><dt>Contact with instructors</dt><dd>Report pp. 7–9.</dd></div><div><dt>Learning circles</dt><dd>Report pp. 7, 10–11.</dd></div><div><dt>Learning modules</dt><dd>Report pp. 9, 12. The practice exercise is an illustrative scenario written for this portfolio, not participant testimony.</dd></div><div><dt>Information and follow-up</dt><dd>Report pp. 10–12. Automated outreach was a team proposal.</dd></div><div><dt>Next phase</dt><dd>Report p. 12 and the team’s December 17 meeting debrief. The proposed evaluation questions are prospective.</dd></div></dl></div>
+    <dl>
+      <div><dt>Impact</dt><dd>Phase One report, pp. 4, 9. November 17 working session report, pp. 1, 4–6. Student Life Lead showcase poster, recommendation 1 (December 9). Team debrief after the December 17 presentation.</dd></div>
+      <div><dt>Campus context</dt><dd>November 17 working session. The Okanagan Charter and bereavement guidance were existing initiatives.</dd></div>
+      <div><dt>Working session</dt><dd>Working session report, pp. 2–3. The working groups’ proposals are summarized on pp. 4–5.</dd></div>
+      <div><dt>Project and leadership</dt><dd>Phase One Findings Report, cover and pp. 1, 3–4. Student Idea Showcase and award correspondence.</dd></div>
+      <div><dt>Methods</dt><dd>Report pp. 3–4. The presentation included preliminary findings from four interviews. Eight were included in the final analysis. The workshop participants overlap with the campus partners.</dd></div>
+      <div><dt>Models and summary</dt><dd>Report pp. 1, 4–9, figures 1–4.</dd></div>
+      <div><dt>Comparison table</dt><dd>Report p. 9, figure 4.</dd></div>
+      <div><dt>Contact with instructors</dt><dd>Report pp. 7–9.</dd></div>
+      <div><dt>Learning circles</dt><dd>Report pp. 7, 10–11. Working session report, pp. 4, 6.</dd></div>
+      <div><dt>Learning modules</dt><dd>Report pp. 9, 12. Working session report, pp. 3, 5. The practice exercise is an illustrative scenario written for this portfolio, not participant testimony.</dd></div>
+      <div><dt>Information and follow-up</dt><dd>Report pp. 10–12. Working session report, pp. 5–6. Automated outreach was a team proposal.</dd></div>
+      <div><dt>Next phase</dt><dd>Report p. 12 and the team’s December 17 meeting debrief. The proposed evaluation questions are prospective.</dd></div>
+    </dl>
   </details>
 </section>
 <footer><a class="name" href="../index.html">Emily Lin</a><small>NEXT RESEARCH PROJECT</small><a href="tfgbv.html" class="next">Designing for digital safety <i aria-hidden="true" class="arrow"></i></a></footer>
