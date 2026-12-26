@@ -40,7 +40,7 @@ nav a:hover,.social a:hover,footer a:hover{text-decoration:underline;text-underl
 .pair .photo{aspect-ratio:566/265;margin-bottom:1.7cqw}
 .banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3.28cqw;border-block:1px solid var(--ink);padding:1.75cqw 0}
 .banner .photo{aspect-ratio:566/265}
-.banner .photo img{object-position:50% 25%}
+.banner .photo img{object-position:11% 50%}
 .about{display:grid;grid-template-columns:41.14% 1fr;padding:3.15cqw 0 3.25cqw}
 .about h2{font-size:4.3cqw;line-height:1;letter-spacing:-.053em;margin-left:-.18cqw}
 .social{display:flex;gap:2.44cqw;margin-top:2.32cqw;font-size:1.36cqw;letter-spacing:-.026em;font-weight:bold}
@@ -69,7 +69,7 @@ footer .arr{transform:rotate(-45deg)}
 .feature,.below{margin:0 5vw}.feature{padding-bottom:25px}nav{font-size:clamp(12px,3.35vw,17px);height:60px}.intro{font-size:clamp(25px,5.65vw,34px);margin:24px 0;line-height:1.13}.intro br{display:none}
 .small{font-size:11px}.index{margin-bottom:12px}.slide{width:40%;right:4%;top:25cqw}.title,.lead .title{font-size:clamp(25px,6.35vw,34px);margin:10px 0 6px}.project p,.about p{font-size:19px;line-height:1.32}
 .pair,.about,.banner{display:flex;flex-direction:column;padding:25px 0;gap:28px}.banner{flex-direction:column-reverse;align-items:stretch;gap:0}.banner .photo,.pair .photo{margin-bottom:16px}
-.banner .photo{aspect-ratio:1.75}.about h2{font-size:36px}.social{margin-top:12px;font-size:clamp(12px,3.6vw,15px);gap:4vw}.about{gap:12px}footer{height:73px;font-size:15px}}
+.banner .photo{aspect-ratio:2}.about h2{font-size:36px}.social{margin-top:12px;font-size:clamp(12px,3.6vw,15px);gap:4vw}.about{gap:12px}footer{height:73px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}
 .portrait>img,.project .photo img,.project .arr{transform:none!important}
 .slide:hover,.slide:focus-visible{transform:rotate(6deg)}}
